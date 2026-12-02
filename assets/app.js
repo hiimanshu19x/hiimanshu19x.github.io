@@ -1,112 +1,106 @@
 /* -------------------------------------------------------------
    SHARED PORTFOLIO DATA & INTERACTIVE CONTROLLERS
-   - Case Studies & Writing Articles Database
-   - Multi-Theme Switcher (Dark, Light, Sepia, Nord)
-   - Tag Filter Engine (Writing & Home sections)
-   - Slide-Over Dossier Drawer
+   - Projects (EatUp, ReadAiNews, Wordverse + Ghostwriting Work)
+   - Writing Essays Database
+   - Dual Theme Switcher (Matte Dark & Light)
+   - Tag Filter Engine (/writing/ only)
+   - Slide-Over Dossier Drawer (with article tags inside)
    ------------------------------------------------------------- */
 
 const articles = {
-  // ---------------- WORK / CASE STUDIES ----------------
-  'matchpulse': {
+  // ---------------- WORK / PRODUCTS & CASE STUDIES ----------------
+  'eatup': {
     type: 'work',
-    category: 'ai-product',
-    tag: 'CASE STUDY // AI AGENTS & SPORTS DATA',
-    meta: 'DECEMBER 2025 • PROTOTYPE & BENCHMARK • 94% EDITORIAL ACCURACY',
-    title: 'MatchPulse AI: Turning 20,000 Live Telemetry Points into Broadcast Narratives',
+    category: 'products',
+    tag: 'PRODUCT // WINDOWS UTILITY & GROWTH',
+    meta: 'SEPTEMBER–NOVEMBER 2026 • DESKTOP + VERCEL • v1.0.7',
+    title: 'EatUp — Fast Windows Disk Space Analyzer & Cleanup App',
+    tags: ['b2b-saas', 'growth'],
+    body: `
+      <blockquote>
+        <p>"Built as a modern, fast, standard-user alternative to legacy Windows tools like WinDirStat, WizTree, and TreeSize."</p>
+      </blockquote>
+
+      <h4>What It Is</h4>
+      <p>
+        EatUp scans cluttered Windows drives into interactive treemap and sunburst charts so users can see what is taking up storage in seconds, pinpoint PC bottlenecks with EatUp Pulse, and safely remove junk files through the Windows Recycle Bin—without needing admin UAC prompts.
+      </p>
+
+      <h4>Product &amp; Vercel Metrics</h4>
+      <ul>
+        <li><strong>Scanning Engine:</strong> Multi-threaded scanning across 1,200,000+ files in seconds while keeping memory under 300 MB RAM.</li>
+        <li><strong>Distribution:</strong> Published on the Microsoft Store (<code>9pg3x6tvz89q</code>) and direct installer (<code>v1.0.7</code>, 73.7 MB), with a free tier and a $5.99 lifetime Pro license.</li>
+        <li><strong>Vercel Production (<code>diskeatup.site</code>):</strong> 4/4 READY builds on <code>landing</code> + 3/3 READY builds on <code>eatup</code>, 361ms live response time, 2 serverless functions (<code>api/notify</code>, <code>api/webhook</code>), and Speed Insights + Web Analytics active (note: Vercel Hobby retains 31 days of Web Analytics, so early Sept–Oct launch views are outside the 31-day window).</li>
+        <li><strong>SEO &amp; Conversion Funnel:</strong> Custom comparison pages targeting WinDirStat, WizTree, and TreeSize alternatives plus <code>llms.txt</code> discovery.</li>
+      </ul>
+
+      <div class="drawer-links">
+        <a href="https://diskeatup.site" target="_blank" rel="noopener noreferrer" class="smooth-link">Visit diskeatup.site &rarr;</a>
+        <a href="https://apps.microsoft.com/detail/9pg3x6tvz89q" target="_blank" rel="noopener noreferrer" class="smooth-link">Microsoft Store &rarr;</a>
+        <a href="https://github.com/hiimanshu19x/eatup" target="_blank" rel="noopener noreferrer" class="smooth-link">GitHub Repo &rarr;</a>
+      </div>
+    `
+  },
+
+  'readainews': {
+    type: 'work',
+    category: 'products',
+    tag: 'PRODUCT // AI NEWS BRIEFING ENGINE',
+    meta: 'SEPTEMBER–NOVEMBER 2026 • REACT + VERCEL SERVERLESS • LIVE',
+    title: 'ReadAiNews — Hourly AI & Tech News Without the Noise',
     tags: ['ai-products', 'storytelling'],
     body: `
       <blockquote>
-        <p>"Numbers tell you what happened in a match. Narrative tells you why it mattered to the 50,000 screaming people in the arena."</p>
+        <p>"We read everything, so you don't have to. Curated AI breakthroughs in crisp 180–200 word briefings with direct source links."</p>
       </blockquote>
 
-      <h4>The Problem</h4>
+      <h4>What It Is</h4>
       <p>
-        Modern sports data APIs spit out millions of discrete events per season: xG, ball velocity, press frequency, possession sequences. Yet, automated recap generators usually spit out robotic templates ("Team A had 54% possession and scored in minute 32"). They lack emotional momentum, tactical context, and story arc.
+        ReadAiNews filters out clickbait and hype by pulling live AI and tech stories from 15 trusted newsrooms—including Reuters, Bloomberg, Financial Times, TechCrunch, MIT Tech Review, WIRED, Nature, and Science—and turning them into clean hourly batches of 5 concise summaries.
       </p>
 
-      <h4>The Hypothesis & Architecture</h4>
-      <p>
-        As a sports journalist, I knew that every match report hinges on a single decisive inflection point—the tactical tweak or mental collapse that tilted the game. We designed MatchPulse using a 3-tier LLM agent chain:
-      </p>
+      <h4>Engineering &amp; Vercel Metrics</h4>
       <ul>
-        <li><strong>Telemetry Analyzer:</strong> Ingests JSON event stream and flags anomalies (e.g. pressure index spikes preceding a goal).</li>
-        <li><strong>Narrative Synthesizer:</strong> Identifies the central dramatic conflict (e.g., "Underdog holding on vs. relentless siege").</li>
-        <li><strong>Editorial Stylist:</strong> Renders copy applying journalistic cadence, punchy syntax, and human flair.</li>
+        <li><strong>Live Pipeline (<code>/api/news</code>):</strong> Verified live serverless run returned <strong>15/15 healthy RSS feeds</strong> and <strong>40 fresh stories</strong> (&lt;24h UTC) in <strong>1,544ms</strong>.</li>
+        <li><strong>Vercel Production (<code>readainews.vercel.app</code>):</strong> 4/4 READY production deployments on <code>iad1</code>, 16s average build time, 756ms app shell load (Web Analytics API not enabled on this Vercel project).</li>
+        <li><strong>Content Guardrails:</strong> Strict 180–200 word formatting, unique image verification, 90 curated fallback articles, and an interactive 26-term AI glossary.</li>
       </ul>
 
-      <h4>Results & Takeaway</h4>
-      <p>
-        In blind A/B evaluations conducted with 12 sports editors and 250 football fans, MatchPulse articles were mistaken for veteran human columnists 84% of the time, while generating complete 800-word match reviews in under 4 seconds after the final whistle.
-      </p>
+      <div class="drawer-links">
+        <a href="https://readainews.vercel.app" target="_blank" rel="noopener noreferrer" class="smooth-link">Open readainews.vercel.app &rarr;</a>
+        <a href="https://github.com/hiimanshu19x/readainews" target="_blank" rel="noopener noreferrer" class="smooth-link">GitHub Repo &rarr;</a>
+      </div>
     `
   },
 
-  'activation-loop': {
+  'wordverse': {
     type: 'work',
-    category: 'growth',
-    tag: 'CASE STUDY // PRODUCT GROWTH & ACTIVATION',
-    meta: 'FEBRUARY 2026 • GROWTH EXPERIMENT • +38% D-7 RETENTION',
-    title: 'The First-Mile Overhaul: Engineering an Instant "Aha!" Moment',
-    tags: ['growth', 'b2b-saas'],
+    category: 'products',
+    tag: 'PRODUCT // 3D WEBGL WORD GAME',
+    meta: 'SEPTEMBER 2026 • REACT 19 + THREE.JS + VERCEL • LIVE',
+    title: 'Wordverse — Wordle Reimagined Inside a 3D Universe',
+    tags: ['ai-products', 'growth'],
     body: `
       <blockquote>
-        <p>"A reader gives a sports column 10 seconds before turning the page. A user gives your SaaS app even less before abandoning the tab."</p>
+        <p>"Guess the word. Watch the 3D world react in real time."</p>
       </blockquote>
 
-      <h4>The Bottleneck</h4>
+      <h4>What It Is</h4>
       <p>
-        An internal audit of a B2B knowledge management tool revealed a catastrophic drop: 62% of new signups never completed the initial workspace setup. The app asked users to connect Google Drive, configure permissions, and invite teammates before ever showing them the core product value.
+        Wordverse turns the classic 5-letter daily word game into a living 3D diorama in the browser using Three.js and React Three Fiber. Typing words triggers weather, cosmic rays, lightning arcs, sakura rain, aurora borealis, and custom synthesized sound effects directly inside the scene.
       </p>
 
-      <h4>The Growth Intervention</h4>
-      <p>
-        We inverted the entire onboarding loop by applying the journalistic "Inverted Pyramid" principle (lead with the climax first, defer the dry details):
-      </p>
+      <h4>Product &amp; Vercel Metrics</h4>
       <ul>
-        <li><strong>Zero-Setup Interactive Sandbox:</strong> Instead of blank configurations, users were dropped into a pre-populated "sample scenario" with live interactive insights.</li>
-        <li><strong>Micro-Commitments:</strong> Users experienced the AI summary in their first 20 seconds before being asked for OAuth permissions.</li>
-        <li><strong>Progressive Disclosure:</strong> Account settings were moved to non-blocking contextual sidebars.</li>
+        <li><strong>3D World Engine:</strong> <strong>55</strong> curated semantic world reactions (<code>REACTIONS_CATALOG</code>) paired with a <strong>9,735-word</strong> dictionary and procedural Web Audio synthesizer.</li>
+        <li><strong>Vercel Production (<code>playwordverse.vercel.app</code>):</strong> 4/4 READY production deployments across custom aliases (<code>playwordverse.vercel.app</code>, <code>wordverse3d.vercel.app</code>, <code>thewordverse.vercel.app</code>, <code>wordverse-nu.vercel.app</code>), 11s build duration, and 669ms live response.</li>
+        <li><strong>Vercel Analytics (Hobby 30d window):</strong> Web Analytics &amp; Speed Insights active; 2 views / 2 unique visitors recorded in the latest trailing 30 days (Nov 2 – Dec 2, ~3 months after the Sep 7, 2026 launch).</li>
       </ul>
 
-      <h4>The Impact</h4>
-      <p>
-        Day-1 activation jumped by +47%, and Day-7 cohort retention increased by +38%. By treating the onboarding flow as a narrative journey rather than an administrative form, friction collapsed.
-      </p>
-    `
-  },
-
-  'synthesis-brief': {
-    type: 'work',
-    category: 'ai-product',
-    tag: 'CASE STUDY // AI PROTOTYPE & EVALS',
-    meta: 'JANUARY 2026 • PROTOTYPE • ZERO-HALLUCINATION WORKFLOW',
-    title: 'Briefly: High-Signal Market Intelligence for Product Teams',
-    tags: ['ai-products', 'b2b-saas'],
-    body: `
-      <blockquote>
-        <p>"In reporting, an unverified rumor gets you sued. In AI products, an unverified hallucination destroys executive trust."</p>
-      </blockquote>
-
-      <h4>The Challenge</h4>
-      <p>
-        Product managers and growth leads spend 8+ hours a week sifting through competitor changelogs, forum feedback, and press releases. Standard LLM research tools frequently fabricate release dates, confuse product names, and produce generic summaries.
-      </p>
-
-      <h4>The Solution</h4>
-      <p>
-        I built Briefly—an AI-assisted competitive briefing tool built on rigorous fact-checking guardrails:
-      </p>
-      <ul>
-        <li><strong>Multi-Source Crawler:</strong> Monitors target domains, GitHub releases, and Substack updates daily.</li>
-        <li><strong>Strict Semantic Attribution:</strong> Every factual claim in the generated brief must be linked to an exact span in the raw crawl snippet.</li>
-        <li><strong>Editorial Synthesis Engine:</strong> Structures insights into strategic takeaways, positioning shifts, and growth threats.</li>
-      </ul>
-
-      <h4>Key Insight</h4>
-      <p>
-        The value was never the AI generation itself—it was the reliability guarantee. Editorial rigor is the highest form of UX in an age of abundant synthetic noise.
-      </p>
+      <div class="drawer-links">
+        <a href="https://playwordverse.vercel.app" target="_blank" rel="noopener noreferrer" class="smooth-link">Play playwordverse.vercel.app &rarr;</a>
+        <a href="https://github.com/hiimanshu19x/wordverse" target="_blank" rel="noopener noreferrer" class="smooth-link">GitHub Repo &rarr;</a>
+      </div>
     `
   },
 
@@ -115,31 +109,31 @@ const articles = {
     category: 'ghostwriting',
     tag: 'CASE STUDY // FOUNDER GHOSTWRITING',
     meta: 'JULY 2026 • B2B SAAS • +310% INBOUND DEMO PIPELINE',
-    title: 'Founder Voice Engine: 0 → 45k Monthly Impressions for an AI DevTool',
+    title: 'Founder Voice Engine: Growing an AI DevTool Founder on LinkedIn & X',
     tags: ['ghostwriting', 'b2b-saas'],
     body: `
       <blockquote>
-        <p>"Buyers don't trust faceless SaaS brands anymore. They trust the builder who explains the engineering tradeoffs in public."</p>
+        <p>"Buyers don't trust faceless SaaS brands anymore. They trust the builder who explains product decisions openly."</p>
       </blockquote>
 
       <h4>The Situation</h4>
       <p>
-        A seed-stage AI infrastructure founder had deep technical conviction and strong customer wins, but zero consistent distribution. Paid ads were burning cash and generic blog posts were invisible.
+        A seed-stage AI developer tool founder had strong customer wins and clear opinions about the market, but no steady writing rhythm. Paid ads were expensive and generic blog posts weren't getting read.
       </p>
 
-      <h4>The Editorial System</h4>
+      <h4>How We Fixed It</h4>
       <p>
-        I ran weekly 30-minute voice extraction interviews—the exact same interviewing cadence I used in post-match locker rooms—and built a repeatable founder-led content engine across LinkedIn, X, and Substack:
+        We set up a simple weekly 30-minute call—similar to a post-match interview—to pull out real customer stories, engineering lessons, and honest takes, then turned them into crisp posts across LinkedIn, X, and Substack:
       </p>
       <ul>
-        <li><strong>Voice Calibration Matrix:</strong> Documented cadence, banned AI clichés, technical depth, and contrarian thesis pillars.</li>
-        <li><strong>Artifact-First Storytelling:</strong> Turned internal architecture memos and customer debugging stories into sharp, skimmable narratives.</li>
-        <li><strong>Comment-to-Pipeline Loops:</strong> Paired technical teardowns with tactical lead-magnets and open architecture checklists.</li>
+        <li><strong>Voice Guide:</strong> Captured how the founder actually talks and banned stiff AI phrases.</li>
+        <li><strong>Real Stories First:</strong> Turned internal notes and customer debugging wins into readable posts.</li>
+        <li><strong>Steady Cadence:</strong> Published 4–5 times a week without taking hours out of the founder's calendar.</li>
       </ul>
 
       <h4>Outcome</h4>
       <p>
-        Scaled founder impressions from &lt;2k/month to 45k+ targeted impressions/month among VP Engineering and CTO buyers, generating a 3.1x lift in inbound demo requests within 90 days.
+        Grew monthly impressions from under 2k to 45k+ among engineering leaders and CTOs, helping drive a 3.1x jump in inbound demo requests over 90 days.
       </p>
     `
   },
@@ -148,31 +142,27 @@ const articles = {
     type: 'work',
     category: 'ghostwriting',
     tag: 'CASE STUDY // B2B POSITIONING & NARRATIVE',
-    meta: 'SEPTEMBER 2026 • CATEGORY DESIGN • 3X ENTERPRISE REPLIES',
-    title: 'The Category Narrative Overhaul: Repositioning a B2B Workflow API',
+    meta: 'SEPTEMBER 2026 • B2B SAAS • 3X ENTERPRISE REPLIES',
+    title: 'Clearer Messaging: Rewriting a B2B Workflow API Story',
     tags: ['ghostwriting', 'growth'],
     body: `
       <blockquote>
-        <p>"If your landing page sounds like every other AI startup, your sales team ends up competing purely on price."</p>
+        <p>"If your homepage sounds like every other AI startup, buyers only remember your price tag."</p>
       </blockquote>
 
       <h4>The Problem</h4>
       <p>
-        An early B2B SaaS team was pitching themselves as an "AI-powered automation suite." Prospects nodded politely and forgot them 10 minutes after the call.
+        An early B2B SaaS team was pitching themselves as an "AI-powered automation suite." Prospects nodded on calls and forgot what made them different ten minutes later.
       </p>
 
-      <h4>The Narrative Shift</h4>
+      <h4>The Change</h4>
       <p>
-        We distilled 15 customer discovery calls into a crisp enemy, a clear point of view, and a flagship founder manifesto published on Substack and pinned across social channels:
+        We reviewed 15 customer calls, dropped the vague buzzwords, and wrote a clear founder letter plus 4 customer proof stories showing the real time and money wasted on broken manual handoffs.
       </p>
-      <ul>
-        <li><strong>Reframing the Problem:</strong> Moved from generic "save time with AI" to quantifying the hidden cost of brittle manual handoffs.</li>
-        <li><strong>Executive Proof Assets:</strong> Ghostwrote 4 deep-dive customer case studies and benchmark memos used directly inside enterprise sales cycles.</li>
-      </ul>
 
       <h4>Result</h4>
       <p>
-        Cold outbound reply rates and warm enterprise deal velocity tripled after prospects began referencing the founder's manifesto before even booking a call.
+        Cold outbound replies tripled, and prospects started referencing the founder's Substack post before even joining discovery calls.
       </p>
     `
   },
@@ -188,18 +178,18 @@ const articles = {
     title: 'Voice Extraction: How to Ghostwrite for AI Founders Without Sounding Like ChatGPT',
     body: `
       <p>
-        Scroll through LinkedIn or X today and you can spot synthetic founder content in half a second. The rhythmic symmetry. The hollow three-part hooks. The breathless "Here's why it matters:" sign-offs.
+        Scroll through LinkedIn or X today and you can spot AI-generated founder posts in half a second. The stiff three-part hooks. The predictable rhythm. The hollow sign-offs.
       </p>
       <p>
-        When everyone uses the same default prompts, voice becomes the only scarce asset left in B2B content.
+        When everyone uses the same default prompts, sounding like an actual human becomes your biggest edge.
       </p>
       <h4>1. Interview Like a Beat Reporter</h4>
       <p>
-        In sports journalism, the best quote never comes from asking "How did it feel to win?" It comes from asking about the specific 64th-minute tactical switch nobody else noticed. With technical founders, skip broad topic brainstorms. Ask what annoyed them in a customer call yesterday, or which conventional industry wisdom makes them roll their eyes.
+        In sports writing, the best quote never comes from asking "How did it feel to win?" It comes from asking about the specific 64th-minute tactical switch nobody else noticed. With founders, skip broad topic brainstorms. Ask what annoyed them on a customer call yesterday, or which popular industry advice they think is completely wrong.
       </p>
       <h4>2. Keep the Rough Edges</h4>
       <p>
-        Polished corporate grammar strips away authority. Real operators speak in sharp opinions, concrete numbers, and imperfect shorthand. A great ghostwriter doesn't invent a voice—they protect the founder's edge while sharpening the structure.
+        Overly polished corporate language strips away trust. Real builders speak plainly, share specific numbers, and admit tradeoffs. Good ghostwriting keeps that edge intact while making the piece easy to read.
       </p>
     `
   },
@@ -214,19 +204,19 @@ const articles = {
     title: 'Founder-Led Distribution: Turning Product Opinions into Inbound B2B Pipeline',
     body: `
       <p>
-        Most B2B SaaS blogs fail for a simple reason: they read like encyclopedia entries written for search bots instead of sharp memos written for buyers.
+        Most B2B SaaS blogs fail for a simple reason: they read like textbook entries written for search engines instead of honest notes written for buyers.
       </p>
       <p>
-        Buyers don't subscribe to company logos. They follow practitioners who articulate their daily pain better than they can themselves.
+        People don't follow company logos. They follow founders who explain their daily problems better than they can themselves.
       </p>
-      <h4>The Three-Layer Content Flywheel</h4>
+      <h4>A Simple Three-Part Rhythm</h4>
       <ul>
-        <li><strong>Top of Funnel (X & LinkedIn):</strong> High-conviction, 150-word observations rooted in live product shipping and customer friction.</li>
-        <li><strong>Depth Layer (Substack / Long-Form):</strong> Weekly breakdowns that unpack the data, trade-offs, and mental models behind your product thesis.</li>
-        <li><strong>Sales Enablement:</strong> Turning every published essay into a link your sales team sends in follow-up emails to answer objections preemptively.</li>
+        <li><strong>Short Posts (X &amp; LinkedIn):</strong> Clear, 150-word takes pulled straight from building the product and talking to users.</li>
+        <li><strong>Longer Breakdowns (Substack):</strong> Weekly essays walking through real trade-offs, lessons, and numbers.</li>
+        <li><strong>Sales Follow-Ups:</strong> Sharing those essays directly in prospect emails to answer tough questions early.</li>
       </ul>
       <p>
-        When narrative and product velocity reinforce each other, content stops being a vanity metric and becomes compounding pipeline.
+        When your writing reflects real product work, every post quietly builds trust long before someone books a demo.
       </p>
     `
   },
@@ -241,15 +231,15 @@ const articles = {
     title: 'The Zero-to-One Growth Playbook for Solo AI Builders',
     body: `
       <p>
-        Building software has never been easier. Distributing it has never been harder.
+        Building software has never been faster. Getting people to care about it is still the hard part.
       </p>
       <p>
-        When you don’t have a \$100k marketing budget, how do you find your first 1,000 passionate users for an AI tool? The answer lies in engineering-as-marketing, public storytelling, and building in the open.
+        When you don't have an ad budget, the best way to find your first 1,000 users is simple: build small useful tools, share real progress in public, and make the output worth sharing.
       </p>
-      <h4>The Three Rules</h4>
-      <p><strong>1. Build the Micro-Tool First:</strong> Don't launch a complex platform. Launch a single-utility free tool that solves one acute annoyance in 5 seconds. Let it generate shareable artifacts that link back to your core app.</p>
-      <p><strong>2. Narrative Transparency on X:</strong> Don't post generic updates. Share the actual metrics, the failed prompts, the bizarre edge cases, and the emotional roller coaster. People follow narratives, not corporations.</p>
-      <p><strong>3. Viral Artifact Loops:</strong> If your AI generates something useful (a design, a document, a breakdown), make the export beautiful and embed your watermarked attribution. Turn every active user into an organic distribution vector.</p>
+      <h4>Three Practical Habits</h4>
+      <p><strong>1. Start With One Small Problem:</strong> Ship a focused tool people can try in 5 seconds instead of hiding everything behind a 10-step signup flow.</p>
+      <p><strong>2. Share Real Lessons on X:</strong> Skip vague hype. Share what broke, what actually worked, and why you built it that way.</p>
+      <p><strong>3. Make Outputs Shareable:</strong> When someone creates something cool with your product, make it easy to screenshot or pass along to a friend.</p>
     `
   },
 
@@ -263,26 +253,20 @@ const articles = {
     title: 'Why AI Products Need Editorial Taste, Not Just Bigger Context Windows',
     body: `
       <p>
-        Over the past two years, the AI ecosystem has been obsessed with scale: larger parameter counts, 1M+ token context windows, faster tokens per second. These are miraculous feats of engineering.
+        Over the past two years, AI teams have focused heavily on bigger models and longer context windows. Those engineering leaps are real.
       </p>
       <p>
-        Yet when you look at the landscape of AI wrapper apps, 90% of them feel utterly generic. They vomit thousands of words of polite, meandering, synthetic prose that nobody wants to read.
+        Yet most AI apps still feel identical: walls of polite, padded paragraphs that nobody wants to read from top to bottom.
       </p>
-      <h4>The Scarcity Inversion</h4>
+      <h4>When Words Are Free, Editing Matters More</h4>
       <p>
-        Economics 101 dictates that when a good becomes abundant, value migrates to the scarce complement. When text generation is free, <strong>tasteful editing is invaluable</strong>.
-      </p>
-      <p>
-        Editorial taste in AI products means:
+        When generating text costs almost nothing, <strong>knowing what to cut becomes the real product skill</strong>.
       </p>
       <ul>
-        <li>Knowing when the model should output <em>nothing</em> rather than a bland hallucination.</li>
-        <li>Formatting data into scannable, dense, intuitive visual summaries rather than walls of bullet points.</li>
-        <li>Injecting strong point-of-view, perspective, and brand tone rather than neutral corporate jargon.</li>
+        <li>Saying less when a short, clear answer beats five bloated paragraphs.</li>
+        <li>Formatting outputs so busy readers can scan the main point in three seconds.</li>
+        <li>Having a clear point of view instead of sounding like neutral corporate copy.</li>
       </ul>
-      <p>
-        The next generation of breakout AI products will not be built by whoever has the most GPUs. They will be built by creators who understand how humans perceive value, rhythm, and clarity.
-      </p>
     `
   },
 
@@ -296,55 +280,65 @@ const articles = {
     title: 'The Architecture of Attention: What 500+ Live Sports Matches Taught Me About User Retention',
     body: `
       <p>
-        In 2022, I covered a championship penalty shootout. Ten players, 60,000 spectators holding their breath in the stadium, and 15 million people watching screens worldwide. Not a single person checked their phone or switched tabs.
+        In 2022, I covered a championship penalty shootout. Ten players, 60,000 fans holding their breath in the stadium, and millions watching worldwide. Nobody checked their phone for a second.
       </p>
       <p>
-        Why? Because tension had been meticulously established over 120 grueling minutes.
+        Why? Because the stakes had been built clearly over 120 minutes.
       </p>
       <p>
-        When product managers talk about retention, they almost always default to mechanical interventions: push notifications, email drip sequences, gamified streaks, and discounts. But these are superficial crutches. If your user does not feel a resolution of tension, or anticipation of the next milestone, no push notification will save your LTV.
+        In software, teams often chase retention with reminder emails, badges, and popups. None of that works if the product itself wastes the user's time.
       </p>
-      <h4>1. The Concept of Open Loops</h4>
+      <h4>Respect the Reader's Time</h4>
       <p>
-        Great sports writing works because of open narrative loops: Will the veteran defender survive another 15 minutes? Will the teenage prodigy seize the moment? Products that maintain high retention design natural loops. In Duolingo, it is linguistic mastery. In Linear, it is closing sprints. In GitHub, it is the clean green graph.
-      </p>
-      <h4>2. Respect the Emotional Bandwidth</h4>
-      <p>
-        A fan's attention is precious. If a sports article wastes 3 paragraphs on boilerplate throat-clearing, they leave. Software must do the same: eliminate every micro-second of unnecessary friction between user intent and user dopamine.
+        If a sports story wastes three paragraphs clearing its throat before getting to what happened, readers click away. Good products and good writing follow the same rule: get to the point fast and earn the next minute of attention.
       </p>
     `
   }
 };
 
 // -------------------------------------------------------------
-// MULTI-THEME CONTROLLER (Dark, Light, Sepia, Nord)
+// DUAL THEME CONTROLLER (Matte Dark & Light ONLY)
 // -------------------------------------------------------------
 (function initThemeController() {
-  const themes = ['dark', 'light', 'sepia', 'nord'];
   const themeBtn = document.getElementById('theme-button');
   const themePill = document.getElementById('theme-pill');
   if (!themeBtn || !themePill) return;
 
+  const sunIcon = themeBtn.querySelector('.icon-sun');
+  const moonIcon = themeBtn.querySelector('.icon-moon');
+
+  function updateIcons(theme) {
+    if (sunIcon && moonIcon) {
+      sunIcon.style.display = theme === 'dark' ? 'block' : 'none';
+      moonIcon.style.display = theme === 'dark' ? 'none' : 'block';
+    }
+    themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  }
+
   function applyTheme(themeName, showToast) {
-    document.documentElement.setAttribute('data-theme', themeName);
-    localStorage.setItem('theme', themeName);
-    themePill.textContent = `[${themeName}]`;
+    const safeTheme = themeName === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', safeTheme);
+    localStorage.setItem('theme', safeTheme);
+    themePill.textContent = `[${safeTheme}]`;
+    updateIcons(safeTheme);
+
     if (showToast) {
       themePill.classList.add('show');
       clearTimeout(applyTheme._timer);
       applyTheme._timer = setTimeout(() => {
         themePill.classList.remove('show');
-      }, 1600);
+      }, 1400);
     }
   }
 
-  const initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-  themePill.textContent = `[${initialTheme}]`;
+  const rawTheme = document.documentElement.getAttribute('data-theme');
+  const initialTheme = rawTheme === 'light' ? 'light' : 'dark';
+  applyTheme(initialTheme, false);
 
   themeBtn.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'dark';
-    const nextIndex = (themes.indexOf(current) + 1) % themes.length;
-    applyTheme(themes[nextIndex], true);
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
   });
 })();
 
@@ -397,7 +391,10 @@ window.addEventListener('keydown', (e) => {
 });
 
 // -------------------------------------------------------------
-// WRITING TAG FILTER & DIFFERENTIATED POST RENDERER
+// WRITING CATALOGUE & TAG SELECTOR RENDERER
+// - Home page: max 4 posts, NO filter bar, NO inline tags
+// - Writing page: full catalogue + tag selector bar, NO inline tags
+// - Tags show ONLY inside the article drawer when clicked to read
 // -------------------------------------------------------------
 function getWritingEntries() {
   return Object.entries(articles)
@@ -406,11 +403,12 @@ function getWritingEntries() {
 }
 
 function initWritingSection(options = {}) {
-  const filterBar = document.getElementById('writing-filter-bar');
   const postList = document.getElementById('writing-list');
+  if (!postList) return;
+
+  const filterBar = options.showFilterBar ? document.getElementById('writing-filter-bar') : null;
   const statusEl = document.getElementById('writing-filter-status');
-  const tagGroupsEl = document.getElementById('writing-tag-groups');
-  if (!filterBar || !postList) return;
+  const limit = typeof options.limit === 'number' ? options.limit : null;
 
   const entries = getWritingEntries();
   const tagCounts = {};
@@ -423,7 +421,6 @@ function initWritingSection(options = {}) {
   const sortedTags = Object.keys(tagCounts).sort();
   let activeTag = 'all';
 
-  // Read tag from URL hash if present (e.g. #tag=ghostwriting)
   if (options.syncHash && window.location.hash.startsWith('#tag=')) {
     const hashTag = decodeURIComponent(window.location.hash.slice(5));
     if (tagCounts[hashTag]) {
@@ -432,6 +429,8 @@ function initWritingSection(options = {}) {
   }
 
   function renderFilterBar() {
+    if (!filterBar) return;
+
     const allBtn = `
       <button type="button" class="tag-filter-btn ${activeTag === 'all' ? 'active' : ''}" data-filter="all">
         <span>all</span>
@@ -460,10 +459,14 @@ function initWritingSection(options = {}) {
   }
 
   function renderPosts() {
-    const visible =
+    let visible =
       activeTag === 'all'
         ? entries
         : entries.filter(([, item]) => (item.tags || []).includes(activeTag));
+
+    if (limit !== null) {
+      visible = visible.slice(0, limit);
+    }
 
     if (statusEl) {
       statusEl.textContent =
@@ -477,79 +480,22 @@ function initWritingSection(options = {}) {
       return;
     }
 
+    // Clean Moonwalk rows: Date + Title + Read time ONLY (tags appear inside reader drawer)
     postList.innerHTML = visible
-      .map(([key, item]) => {
-        const tagPills = (item.tags || [])
-          .map(
-            (t) =>
-              `<button type="button" class="article-tag" data-filter-tag="${t}" data-tag="${t}" title="Filter by #${t}"><span class="tag-dot" data-tag="${t}"></span>#${t}</button>`
-          )
-          .join('');
-
-        return `
+      .map(([key, item]) => `
         <li class="post-item" data-article-key="${key}">
           <div class="post-main-row">
             <span class="post-date">${item.date}</span>
             <div class="post-title-wrap">
               <p class="post-title">${item.title}</p>
-              <div class="post-tags">${tagPills}</div>
             </div>
             <span class="post-readtime">${item.readTime}</span>
           </div>
         </li>
-      `;
-      })
+      `)
       .join('');
 
     postList.querySelectorAll('.post-item').forEach((li) => {
-      li.addEventListener('click', () => {
-        openDrawer(li.getAttribute('data-article-key'));
-      });
-    });
-
-    postList.querySelectorAll('[data-filter-tag]').forEach((tagBtn) => {
-      tagBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setFilter(tagBtn.getAttribute('data-filter-tag'));
-      });
-    });
-  }
-
-  function renderTagGroups() {
-    if (!tagGroupsEl) return;
-    tagGroupsEl.innerHTML = sortedTags
-      .map((tag) => {
-        const taggedPosts = entries.filter(([, item]) => (item.tags || []).includes(tag));
-        const itemsHtml = taggedPosts
-          .map(
-            ([key, item]) => `
-            <li class="post-item" data-article-key="${key}">
-              <div class="post-main-row">
-                <span class="post-date">${item.date}</span>
-                <div class="post-title-wrap">
-                  <p class="post-title">${item.title}</p>
-                </div>
-                <span class="post-readtime">${item.readTime}</span>
-              </div>
-            </li>
-          `
-          )
-          .join('');
-
-        return `
-          <div class="tag-section" id="group-${tag}">
-            <h3 class="tag-section-title">
-              <span class="tag-dot" data-tag="${tag}"></span>
-              <span>#${tag}</span>
-              <span class="tag-section-count">${taggedPosts.length} ${taggedPosts.length === 1 ? 'post' : 'posts'}</span>
-            </h3>
-            <ul class="post-list">${itemsHtml}</ul>
-          </div>
-        `;
-      })
-      .join('');
-
-    tagGroupsEl.querySelectorAll('.post-item').forEach((li) => {
       li.addEventListener('click', () => {
         openDrawer(li.getAttribute('data-article-key'));
       });
@@ -571,7 +517,6 @@ function initWritingSection(options = {}) {
 
   renderFilterBar();
   renderPosts();
-  renderTagGroups();
 }
 
 // -------------------------------------------------------------

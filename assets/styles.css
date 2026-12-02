@@ -1,8 +1,7 @@
 /* -------------------------------------------------------------
    MOONWALK THEME STYLES (by Abhinav Sharma, abhinavs/moonwalk)
-   Extended with 4 themes (Dark, Light, Sepia, Nord),
-   smooth underline highlights, top-right theme toggle, dropdown,
-   tag differentiation, multi-page transitions, and dossier drawer
+   Dual Light & Matte Dark Black modes, smooth underline highlights,
+   top-right theme toggle, dropdown, tag selector, and dossier drawer
    ------------------------------------------------------------- */
 :root {
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -12,27 +11,27 @@
   --radius-lg: 0.75rem;
 }
 
-/* 1. Dark Theme (GitHub Dark inspired) */
+/* 1. Dark Theme (Matte Black) */
 html[data-theme="dark"] {
-  --bg: #0d1117;
-  --bg-secondary: #21262d;
-  --bg-subtle: #161b22;
-  --headings: #f0f6fc;
-  --text: #c9d1d9;
-  --text-secondary: #8b949e;
-  --links: #4493f8;
+  --bg: #000000;
+  --bg-secondary: #121212;
+  --bg-subtle: #0a0a0a;
+  --headings: #f5f5f5;
+  --text: #d4d4d4;
+  --text-secondary: #8a8a8a;
+  --links: #58a6ff;
   --links-hover: #79c0ff;
   --highlight: #e3b341;
-  --highlight-text: #1f1600;
+  --highlight-text: #1a1200;
   --code-text: #d2a8ff;
-  --border: rgba(240, 246, 252, 0.15);
-  --border-subtle: rgba(240, 246, 252, 0.08);
-  --drawer-bg: #161b22;
-  --overlay-bg: rgba(1, 4, 9, 0.75);
-  --dropdown-bg: #161b22;
-  --dropdown-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --drawer-bg: #080808;
+  --overlay-bg: rgba(0, 0, 0, 0.82);
+  --dropdown-bg: #0a0a0a;
+  --dropdown-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.85);
 
-  /* Tag accents (Dark) */
+  /* Tag accents (Dark - shown in filter bar and inside reader drawer) */
   --tag-ghostwriting: #79c0ff;
   --tag-b2b-saas: #7ee787;
   --tag-ai-products: #d2a8ff;
@@ -60,68 +59,12 @@ html[data-theme="light"] {
   --dropdown-bg: #ffffff;
   --dropdown-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
 
-  /* Tag accents (Light) */
+  /* Tag accents (Light - shown in filter bar and inside reader drawer) */
   --tag-ghostwriting: #0969da;
   --tag-b2b-saas: #1a7f37;
   --tag-ai-products: #8250df;
   --tag-growth: #bc4c00;
   --tag-storytelling: #cf222e;
-}
-
-/* 3. Sepia / Editorial Paper (Classic Journalism) */
-html[data-theme="sepia"] {
-  --bg: #f9f5ec;
-  --bg-secondary: #ede6d6;
-  --bg-subtle: #f2ece0;
-  --headings: #2b2520;
-  --text: #38312b;
-  --text-secondary: #74675c;
-  --links: #a34e36;
-  --links-hover: #803722;
-  --highlight: #f0dfa8;
-  --highlight-text: #423000;
-  --code-text: #8a412a;
-  --border: rgba(56, 49, 43, 0.16);
-  --border-subtle: rgba(56, 49, 43, 0.09);
-  --drawer-bg: #f2ece0;
-  --overlay-bg: rgba(43, 37, 32, 0.45);
-  --dropdown-bg: #f9f5ec;
-  --dropdown-shadow: 0 10px 25px -5px rgba(56, 49, 43, 0.18);
-
-  /* Tag accents (Sepia) */
-  --tag-ghostwriting: #8b3a24;
-  --tag-b2b-saas: #2c5e43;
-  --tag-ai-products: #6b4c7a;
-  --tag-growth: #9a5b13;
-  --tag-storytelling: #a33b3b;
-}
-
-/* 4. Nord / Arctic Frost */
-html[data-theme="nord"] {
-  --bg: #2e3440;
-  --bg-secondary: #3b4252;
-  --bg-subtle: #353b49;
-  --headings: #eceff4;
-  --text: #d8dee9;
-  --text-secondary: #9aa5b8;
-  --links: #88c0d0;
-  --links-hover: #81a1c1;
-  --highlight: #ebcb8b;
-  --highlight-text: #2e3440;
-  --code-text: #b48ead;
-  --border: rgba(216, 222, 233, 0.16);
-  --border-subtle: rgba(216, 222, 233, 0.08);
-  --drawer-bg: #353b49;
-  --overlay-bg: rgba(36, 41, 51, 0.7);
-  --dropdown-bg: #353b49;
-  --dropdown-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-
-  /* Tag accents (Nord) */
-  --tag-ghostwriting: #88c0d0;
-  --tag-b2b-saas: #a3be8c;
-  --tag-ai-products: #b48ead;
-  --tag-growth: #ebcb8b;
-  --tag-storytelling: #d08770;
 }
 
 /* Smooth cross-page transitions */
@@ -594,11 +537,13 @@ p {
   border-top: 1px solid var(--border-subtle);
   padding-top: 0.7em;
   margin-top: auto;
+  gap: 0.75em;
 }
 
 .card-footer .action {
   color: var(--links);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 /* Highlight badge (Moonwalk style) */
@@ -614,7 +559,7 @@ p {
 }
 
 /* -------------------------------------------------------------
-   TAG FILTER BAR & DIFFERENTIATED ARTICLE TAGS
+   TAG FILTER BAR (Writing & Work pages) & READER TAGS
    ------------------------------------------------------------- */
 .tag-filter-bar {
   display: flex;
@@ -668,7 +613,6 @@ p {
   flex-shrink: 0;
 }
 
-/* Color dots & differentiated border tints by tag */
 .tag-dot[data-tag="ghostwriting"],
 .article-tag[data-tag="ghostwriting"] .tag-dot { background-color: var(--tag-ghostwriting); }
 
@@ -690,7 +634,7 @@ p {
 .article-tag[data-tag="growth"] { color: var(--tag-growth); border-color: color-mix(in srgb, var(--tag-growth) 35%, transparent); }
 .article-tag[data-tag="storytelling"] { color: var(--tag-storytelling); border-color: color-mix(in srgb, var(--tag-storytelling) 35%, transparent); }
 
-/* Post list (Moonwalk style) */
+/* Post list (Moonwalk style - clean rows, no inline tags) */
 .post-list {
   list-style: none;
   padding: 0;
@@ -700,16 +644,15 @@ p {
 .post-item {
   display: flex;
   flex-direction: column;
-  padding: 0.85em 0;
+  padding: 0.78em 0;
   border-bottom: 1px solid var(--border-subtle);
   cursor: pointer;
-  transition: opacity 0.2s ease;
 }
 
 .post-main-row {
   display: flex;
   flex-direction: column;
-  gap: 0.35em;
+  gap: 0.3em;
   width: 100%;
 }
 
@@ -743,32 +686,18 @@ p {
   display: inline;
 }
 
-.post-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4em;
-  margin-top: 0.45em;
-}
-
 .article-tag {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  padding: 0.15em 0.6em;
+  padding: 0.18em 0.65em;
   border-radius: 999px;
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
   text-transform: lowercase;
-  cursor: pointer;
-  transition: transform 0.12s ease, background-color 0.15s ease;
-}
-
-.article-tag:hover {
-  background-color: var(--bg-secondary);
-  transform: translateY(-1px);
 }
 
 .post-readtime {
@@ -826,33 +755,6 @@ code {
   text-decoration: none;
 }
 
-/* Grouped Tag Sections on Writing Page */
-.tag-section {
-  margin: 2em 0;
-}
-
-.tag-section-title {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  font-weight: 600;
-  border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 0.4em;
-  margin-bottom: 0.5em;
-}
-
-.tag-section-count {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 400;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-left: auto;
-}
-
 /* Footer */
 footer {
   margin-top: 4em;
@@ -899,7 +801,7 @@ footer {
   max-width: 660px;
   background-color: var(--drawer-bg);
   z-index: 101;
-  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.35);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.45);
   border-left: 1px solid var(--border);
   transform: translateX(100%);
   transition: transform 0.25s ease;
@@ -964,8 +866,8 @@ footer {
 .drawer-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4em;
-  margin-bottom: 1em;
+  gap: 0.45em;
+  margin-bottom: 1.1em;
 }
 
 .drawer-title {
@@ -998,4 +900,15 @@ footer {
 
 .drawer-body li {
   margin: 0.4em 0;
+}
+
+.drawer-links {
+  margin-top: 1.6em;
+  padding-top: 1.1em;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2em;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
 }

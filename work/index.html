@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Himanshu Singh</title>
-  <meta name="description" content="Selected case studies in founder ghostwriting, AI product workflows, and B2B SaaS growth by Himanshu Singh." />
+  <meta name="description" content="Shipped products (EatUp, ReadAiNews, Wordverse) and ghostwriting case studies by Himanshu Singh." />
 
   <meta property="og:title" content="Himanshu Singh" />
-  <meta property="og:description" content="Selected case studies in founder ghostwriting, AI product workflows, and B2B SaaS growth." />
+  <meta property="og:description" content="EatUp, ReadAiNews, Wordverse, and founder ghostwriting case studies." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hiimanshu19x.github.io/work/" />
   <meta name="twitter:card" content="summary" />
@@ -20,7 +20,7 @@
   <script>
     (function() {
       const stored = localStorage.getItem('theme');
-      if (stored) {
+      if (stored === 'light' || stored === 'dark') {
         document.documentElement.setAttribute('data-theme', stored);
       } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
         document.documentElement.setAttribute('data-theme', 'light');
@@ -38,8 +38,8 @@
     <header>
       <div class="top-right-theme-control">
         <span class="theme-pill" id="theme-pill">[dark]</span>
-        <button aria-label="Toggle theme" class="theme-icon-btn" id="theme-button" title="Switch theme (Dark, Light, Sepia, Nord)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button aria-label="Toggle theme" class="theme-icon-btn" id="theme-button" title="Switch theme (Dark / Light)">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -49,6 +49,9 @@
             <line x1="21" y1="12" x2="23" y2="12"></line>
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
       </div>
@@ -97,16 +100,16 @@
         </svg>
       </a>
 
-      <h1>Work &amp; Case Studies</h1>
+      <h1>Work</h1>
       <p style="color: var(--text-secondary); margin-top: 0.3em; margin-bottom: 0;">
-        Founder ghostwriting systems, AI agent prototypes, and B2B SaaS growth experiments.
+        Live products I built and shipped on Vercel alongside founder ghostwriting work.
       </p>
     </header>
 
     <main class="page-content">
       <div class="section-label" style="margin-top: 0;">
-        <span>FILTER BY FOCUS</span>
-        <span class="meta">click any card for full dossier</span>
+        <span>FILTER BY CATEGORY</span>
+        <span class="meta">click any card for full metrics</span>
       </div>
 
       <div id="work-filter-bar" class="tag-filter-bar" aria-label="Filter projects">
@@ -114,24 +117,67 @@
           <span>all</span>
           <span class="tag-count">5</span>
         </button>
+        <button type="button" class="tag-filter-btn" data-filter="products">
+          <span class="tag-dot" data-tag="ai-products"></span>
+          <span>products</span>
+          <span class="tag-count">3</span>
+        </button>
         <button type="button" class="tag-filter-btn" data-filter="ghostwriting">
           <span class="tag-dot" data-tag="ghostwriting"></span>
           <span>ghostwriting</span>
           <span class="tag-count">2</span>
         </button>
-        <button type="button" class="tag-filter-btn" data-filter="ai-product">
-          <span class="tag-dot" data-tag="ai-products"></span>
-          <span>ai &amp; product</span>
-          <span class="tag-count">2</span>
-        </button>
-        <button type="button" class="tag-filter-btn" data-filter="growth">
-          <span class="tag-dot" data-tag="growth"></span>
-          <span>growth</span>
-          <span class="tag-count">1</span>
-        </button>
       </div>
 
       <div id="work-grid" class="cards-grid">
+        <div class="card" data-category="products" onclick="openDrawer('eatup')">
+          <div>
+            <div class="card-top">
+              <h3>EatUp</h3>
+              <span class="highlight-badge">1.2M+ Files &bull; 361ms</span>
+            </div>
+            <p class="card-desc">
+              Windows disk analyzer &amp; cleanup app built with Electron and treemaps (&lt;300MB RAM, no admin prompt). Live on Microsoft Store + Vercel (4/4 ready deploys on diskeatup.site).
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Windows App // diskeatup.site</span>
+            <span class="action">View details &rarr;</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="products" onclick="openDrawer('readainews')">
+          <div>
+            <div class="card-top">
+              <h3>ReadAiNews</h3>
+              <span class="highlight-badge">15/15 Sources &bull; 1.5s API</span>
+            </div>
+            <p class="card-desc">
+              Hourly AI &amp; tech briefing app summarizing 40+ fresh stories daily from 15 premier newsrooms into 180–200 word reads via Vercel serverless (4/4 ready deploys).
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>AI News // readainews.vercel.app</span>
+            <span class="action">View details &rarr;</span>
+          </div>
+        </div>
+
+        <div class="card full-width" data-category="products" onclick="openDrawer('wordverse')">
+          <div>
+            <div class="card-top">
+              <h3>Wordverse</h3>
+              <span class="highlight-badge">55 3D Worlds &bull; 9.7k Words</span>
+            </div>
+            <p class="card-desc">
+              Wordle reimagined inside a 3D Three.js miniature universe. Every 5-letter guess triggers live weather, celestial, or elemental reactions across 55 effects and 9,735 valid words (4/4 Vercel deploys; 2 views in the trailing 30d Hobby window).
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Three.js // WebGL // playwordverse.vercel.app</span>
+            <span class="action">View details &rarr;</span>
+          </div>
+        </div>
+
         <div class="card" data-category="ghostwriting" onclick="openDrawer('founder-voice-engine')">
           <div>
             <div class="card-top">
@@ -139,7 +185,7 @@
               <span class="highlight-badge">+310% Inbound Pipeline</span>
             </div>
             <p class="card-desc">
-              Weekly voice extraction and LinkedIn/X content engine scaling a seed-stage AI DevTool founder from &lt;2k to 45k monthly impressions.
+              Weekly interviews and LinkedIn/X writing engine taking a seed-stage AI DevTool founder from &lt;2k to 45k monthly impressions.
             </p>
           </div>
           <div class="card-footer">
@@ -151,63 +197,15 @@
         <div class="card" data-category="ghostwriting" onclick="openDrawer('category-memo')">
           <div>
             <div class="card-top">
-              <h3>Category Narrative Overhaul</h3>
+              <h3>Clearer Messaging</h3>
               <span class="highlight-badge">3x Enterprise Replies</span>
             </div>
             <p class="card-desc">
-              Distilled 15 customer discovery calls into a flagship founder manifesto and sales-ready executive proof memos for a workflow API.
+              Reviewed 15 customer calls and rewrote a B2B workflow API's founder story and 4 proof case studies in plain English.
             </p>
           </div>
           <div class="card-footer">
             <span>Positioning // Content</span>
-            <span class="action">View dossier &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card" data-category="ai-product" onclick="openDrawer('matchpulse')">
-          <div>
-            <div class="card-top">
-              <h3>MatchPulse AI</h3>
-              <span class="highlight-badge">94% Editorial Rating</span>
-            </div>
-            <p class="card-desc">
-              Autonomous telemetry agent turning 20,000 raw live match data points into human-caliber sports narratives under 4 seconds.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span>AI Agents // LLMs</span>
-            <span class="action">View dossier &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card" data-category="growth" onclick="openDrawer('activation-loop')">
-          <div>
-            <div class="card-top">
-              <h3>The First-Mile Loop</h3>
-              <span class="highlight-badge">+38% D-7 Retention</span>
-            </div>
-            <p class="card-desc">
-              Inverted a friction-heavy B2B onboarding flow into an instant value sandbox, collapsing time-to-value down to &lt;60 seconds.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span>Product Growth // UX</span>
-            <span class="action">View dossier &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card full-width" data-category="ai-product" onclick="openDrawer('synthesis-brief')">
-          <div>
-            <div class="card-top">
-              <h3>Briefly: Intelligence Workspace</h3>
-              <span class="highlight-badge">Zero-Hallucination Guardrails</span>
-            </div>
-            <p class="card-desc">
-              AI-assisted competitive research pipeline combining daily web crawling with strict citation grounding to deliver executive-grade product briefings.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span>RAG // Prototype // Evals</span>
             <span class="action">View dossier &rarr;</span>
           </div>
         </div>
