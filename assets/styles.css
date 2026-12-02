@@ -99,6 +99,15 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transitioning,
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease, box-shadow 260ms ease !important;
+  }
+}
+
 body {
   background-color: var(--bg);
   color: var(--text);
@@ -267,27 +276,6 @@ ul.horizontal-list li a.active {
   width: 22px;
   height: 22px;
   stroke-width: 2;
-}
-
-/* Mini Toast Badge for Current Theme Name */
-.theme-pill {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-secondary);
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border);
-  padding: 0.1em 0.45em;
-  border-radius: var(--radius-sm);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-2px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.top-right-theme-control:hover .theme-pill,
-.theme-pill.show {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 /* -------------------------------------------------------------

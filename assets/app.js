@@ -239,12 +239,11 @@ const articles = {
 };
 
 // -------------------------------------------------------------
-// DUAL THEME CONTROLLER (Matte Dark & Light ONLY)
+// DUAL THEME CONTROLLER (Matte Dark & Light ONLY, smooth transition)
 // -------------------------------------------------------------
 (function initThemeController() {
   const themeBtn = document.getElementById('theme-button');
-  const themePill = document.getElementById('theme-pill');
-  if (!themeBtn || !themePill) return;
+  if (!themeBtn) return;
 
   const sunIcon = themeBtn.querySelector('.icon-sun');
   const moonIcon = themeBtn.querySelector('.icon-moon');
@@ -257,45 +256,69 @@ const articles = {
     themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
   }
 
-  function applyTheme(themeName, showToast) {
+  function applyTheme(themeName) {
     const safeTheme = themeName === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', safeTheme);
     localStorage.setItem('theme', safeTheme);
-    themePill.textContent = `[${safeTheme}]`;
     updateIcons(safeTheme);
-
-    if (showToast) {
-      themePill.classList.add('show');
-      clearTimeout(applyTheme._timer);
-      applyTheme._timer = setTimeout(() => {
-        themePill.classList.remove('show');
-      }, 1400);
-    }
   }
 
   const rawTheme = document.documentElement.getAttribute('data-theme');
   const initialTheme = rawTheme === 'light' ? 'light' : 'dark';
-  applyTheme(initialTheme, false);
+  applyTheme(initialTheme);
 
   themeBtn.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme');
     const next = current === 'dark' ? 'light' : 'dark';
-    applyTheme(next, true);
+    document.documentElement.classList.add('theme-transitioning');
+    applyTheme(next);
+    clearTimeout(initThemeController._timer);
+    initThemeController._timer = setTimeout(() => {
+      document.documentElement.classList.remove('theme-transitioning');
+    }, 280);
   });
 })();
 
+// Shared Clipboard Helper
+function bindCopyButton(btn, url) {
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const tmp = document.createElement('input');
+      tmp.value = url;
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      document.body.removeChild(tmp);
+    }
+    const label = btn.querySelector('.copy-label');
+    const prev = label ? label.textContent : btn.textContent;
+    btn.classList.add('copied');
+    if (label) label.textContent = 'copied!';
+    else btn.textContent = 'copied!';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      if (label) label.textContent = prev;
+      else btn.textContent = prev;
+    }, 1800);
+  });
+}
+
 // -------------------------------------------------------------
-// SLIDE-OVER DOSSIER DRAWER CONTROLLER
+// SLIDE-OVER DOSSIER DRAWER CONTROLLER (Blurred Backdrop + Shareable URL)
 // -------------------------------------------------------------
 const backdrop = document.getElementById('drawer-backdrop');
 const panel = document.getElementById('drawer-panel');
 const drawerTag = document.getElementById('drawer-tag');
 const drawerMeta = document.getElementById('drawer-meta');
 const drawerTags = document.getElementById('drawer-tags');
+const drawerShareActions = document.getElementById('drawer-share-actions');
 const drawerTitle = document.getElementById('drawer-title');
 const drawerBody = document.getElementById('drawer-body');
+let activeDrawerReturnUrl = null;
 
-function openDrawer(key) {
+function openDrawer(key, options = {}) {
   const data = articles[key];
   if (!data || !backdrop || !panel) return;
 
@@ -316,20 +339,65 @@ function openDrawer(key) {
     }
   }
 
+  if (drawerShareActions) {
+    if (data.slug) {
+      const shareUrl = `https://hiimanshu19x.github.io/${data.slug}`;
+      const intent = `https://x.com/intent/tweet?text=${encodeURIComponent(data.title)}&url=${encodeURIComponent(shareUrl)}`;
+      drawerShareActions.innerHTML = `
+        <button type="button" class="share-btn" data-drawer-copy>
+          <span class="copy-label">copy link</span>
+        </button>
+        <a href="${intent}" target="_blank" rel="noopener noreferrer" class="share-btn">
+          <span>share on x</span>
+        </a>
+      `;
+      drawerShareActions.style.display = 'flex';
+      const copyBtn = drawerShareActions.querySelector('[data-drawer-copy]');
+      if (copyBtn) bindCopyButton(copyBtn, shareUrl);
+    } else {
+      drawerShareActions.innerHTML = '';
+      drawerShareActions.style.display = 'none';
+    }
+  }
+
+  if (options.pushUrl && data.slug && window.location.protocol !== 'file:') {
+    if (!activeDrawerReturnUrl) {
+      activeDrawerReturnUrl = window.location.href;
+    }
+    const cleanPath = options.href
+      ? new URL(options.href, window.location.href).pathname.replace(/\/$/, '') || '/'
+      : `/${data.slug}`;
+    history.pushState({ drawerKey: key }, '', cleanPath);
+  }
+
   backdrop.classList.add('active');
   panel.classList.add('active');
   document.body.style.overflow = 'hidden';
 }
 
-function closeDrawer() {
+function closeDrawer(fromPopState = false) {
   if (!backdrop || !panel) return;
   backdrop.classList.remove('active');
   panel.classList.remove('active');
   document.body.style.overflow = '';
+
+  if (activeDrawerReturnUrl) {
+    const returnTo = activeDrawerReturnUrl;
+    activeDrawerReturnUrl = null;
+    if (!fromPopState && window.location.protocol !== 'file:') {
+      history.replaceState(null, '', returnTo);
+    }
+  }
 }
 
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeDrawer();
+  if (e.key === 'Escape') closeDrawer(false);
+});
+
+window.addEventListener('popstate', () => {
+  if (panel && panel.classList.contains('active')) {
+    closeDrawer(true);
+  }
 });
 
 // -------------------------------------------------------------
@@ -422,12 +490,13 @@ function initWritingSection(options = {}) {
       return;
     }
 
-    // Clean Moonwalk rows: Date + Title + Read time ONLY, linking directly to /<slug>/
+    // Clean Moonwalk rows: Date + Title + Read time ONLY
+    // Opens blurred Dossier Drawer while pushing clean /<slug> shareable URL
     const basePath = typeof options.basePath === 'string' ? options.basePath : '';
     postList.innerHTML = visible
-      .map(([, item]) => `
+      .map(([key, item]) => `
         <li class="post-item">
-          <a href="${basePath}${item.slug}/" class="post-row-link">
+          <a href="${basePath}${item.slug}/" class="post-row-link" data-article-key="${key}">
             <div class="post-main-row">
               <span class="post-date">${item.date}</span>
               <div class="post-title-wrap">
@@ -439,6 +508,17 @@ function initWritingSection(options = {}) {
         </li>
       `)
       .join('');
+
+    postList.querySelectorAll('.post-row-link').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        openDrawer(link.getAttribute('data-article-key'), {
+          pushUrl: true,
+          href: link.getAttribute('href')
+        });
+      });
+    });
   }
 
   function setFilter(nextTag) {
@@ -492,28 +572,7 @@ function initEssayPage(key) {
 
   // Wire Copy Link buttons (header & footer)
   document.querySelectorAll('[data-copy-essay-link]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-      } catch {
-        const tmp = document.createElement('input');
-        tmp.value = shareUrl;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand('copy');
-        document.body.removeChild(tmp);
-      }
-      const label = btn.querySelector('.copy-label');
-      const prev = label ? label.textContent : btn.textContent;
-      btn.classList.add('copied');
-      if (label) label.textContent = 'copied!';
-      else btn.textContent = 'copied!';
-      setTimeout(() => {
-        btn.classList.remove('copied');
-        if (label) label.textContent = prev;
-        else btn.textContent = prev;
-      }, 1800);
-    });
+    bindCopyButton(btn, shareUrl);
   });
 
   // Wire Share on X links
