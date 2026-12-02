@@ -372,6 +372,7 @@ function openDrawer(key, options = {}) {
 
   backdrop.classList.add('active');
   panel.classList.add('active');
+  document.documentElement.style.overflow = 'hidden';
   document.body.style.overflow = 'hidden';
 }
 
@@ -379,6 +380,7 @@ function closeDrawer(fromPopState = false) {
   if (!backdrop || !panel) return;
   backdrop.classList.remove('active');
   panel.classList.remove('active');
+  document.documentElement.style.overflow = '';
   document.body.style.overflow = '';
 
   if (activeDrawerReturnUrl) {
@@ -399,6 +401,61 @@ window.addEventListener('popstate', () => {
     closeDrawer(true);
   }
 });
+
+// Swipe-right gesture on mobile to close the Dossier Drawer naturally
+(function initDrawerSwipe() {
+  if (!panel) return;
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+
+  panel.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+
+  panel.addEventListener('touchend', (e) => {
+    if (!tracking || e.changedTouches.length !== 1) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (dx > 75 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      closeDrawer(false);
+    }
+  }, { passive: true });
+})();
+
+// Mobile-friendly tap toggle for the Links dropdown
+(function initDropdownTouch() {
+  const dropdowns = document.querySelectorAll('.dropdown');
+  if (!dropdowns.length) return;
+
+  dropdowns.forEach((dd) => {
+    const trigger = dd.querySelector('.dropdown-trigger');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dd.classList.contains('open');
+      dropdowns.forEach((other) => other.classList.remove('open'));
+      if (!isOpen) dd.classList.add('open');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    dropdowns.forEach((dd) => {
+      if (!dd.contains(e.target)) dd.classList.remove('open');
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      dropdowns.forEach((dd) => dd.classList.remove('open'));
+    }
+  });
+})();
 
 // -------------------------------------------------------------
 // WRITING CATALOGUE & TAG SELECTOR RENDERER
