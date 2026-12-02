@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himanshu Singh</title>
+  <meta name="description" content="Selected case studies in founder ghostwriting, AI product workflows, and B2B SaaS growth by Himanshu Singh." />
+
+  <meta property="og:title" content="Himanshu Singh" />
+  <meta property="og:description" content="Selected case studies in founder ghostwriting, AI product workflows, and B2B SaaS growth." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hiimanshu19x.github.io/work/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@hiimanshu19x" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    (function() {
+      const stored = localStorage.getItem('theme');
+      if (stored) {
+        document.documentElement.setAttribute('data-theme', stored);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+
+<body>
+  <div class="w">
+    <header>
+      <div class="top-right-theme-control">
+        <span class="theme-pill" id="theme-pill">[dark]</span>
+        <button aria-label="Toggle theme" class="theme-icon-btn" id="theme-button" title="Switch theme (Dark, Light, Sepia, Nord)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-wrapper">
+        <ul class="horizontal-list">
+          <li><a href="../">home</a></li>
+          <li><a href="../about/">about</a></li>
+          <li><a href="../work/" class="active" aria-current="page">work</a></li>
+          <li><a href="../writing/">writing</a></li>
+
+          <li class="dropdown">
+            <span class="dropdown-trigger smooth-link" tabindex="0">
+              links
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+            <div class="dropdown-menu">
+              <a href="https://madeandmeasured.substack.com" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span>Substack</span>
+                <span class="dropdown-item-meta">made &amp; measured</span>
+              </a>
+              <a href="https://medium.com/@hiimanshu19x" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span>Medium</span>
+                <span class="dropdown-item-meta">essays</span>
+              </a>
+              <a href="https://x.com/hiimanshu19x" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span>X (Twitter)</span>
+                <span class="dropdown-item-meta">@hiimanshu19x</span>
+              </a>
+              <a href="https://linkedin.com/in/hiimanshu19x" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span>LinkedIn</span>
+                <span class="dropdown-item-meta">network</span>
+              </a>
+              <a href="https://github.com/hiimanshu19x" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span>GitHub</span>
+                <span class="dropdown-item-meta">code</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <a href="../" class="back-link" aria-label="Back to home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+
+      <h1>Work &amp; Case Studies</h1>
+      <p style="color: var(--text-secondary); margin-top: 0.3em; margin-bottom: 0;">
+        Founder ghostwriting systems, AI agent prototypes, and B2B SaaS growth experiments.
+      </p>
+    </header>
+
+    <main class="page-content">
+      <div class="section-label" style="margin-top: 0;">
+        <span>FILTER BY FOCUS</span>
+        <span class="meta">click any card for full dossier</span>
+      </div>
+
+      <div id="work-filter-bar" class="tag-filter-bar" aria-label="Filter projects">
+        <button type="button" class="tag-filter-btn active" data-filter="all">
+          <span>all</span>
+          <span class="tag-count">5</span>
+        </button>
+        <button type="button" class="tag-filter-btn" data-filter="ghostwriting">
+          <span class="tag-dot" data-tag="ghostwriting"></span>
+          <span>ghostwriting</span>
+          <span class="tag-count">2</span>
+        </button>
+        <button type="button" class="tag-filter-btn" data-filter="ai-product">
+          <span class="tag-dot" data-tag="ai-products"></span>
+          <span>ai &amp; product</span>
+          <span class="tag-count">2</span>
+        </button>
+        <button type="button" class="tag-filter-btn" data-filter="growth">
+          <span class="tag-dot" data-tag="growth"></span>
+          <span>growth</span>
+          <span class="tag-count">1</span>
+        </button>
+      </div>
+
+      <div id="work-grid" class="cards-grid">
+        <div class="card" data-category="ghostwriting" onclick="openDrawer('founder-voice-engine')">
+          <div>
+            <div class="card-top">
+              <h3>Founder Voice Engine</h3>
+              <span class="highlight-badge">+310% Inbound Pipeline</span>
+            </div>
+            <p class="card-desc">
+              Weekly voice extraction and LinkedIn/X content engine scaling a seed-stage AI DevTool founder from &lt;2k to 45k monthly impressions.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Ghostwriting // B2B SaaS</span>
+            <span class="action">View dossier &rarr;</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="ghostwriting" onclick="openDrawer('category-memo')">
+          <div>
+            <div class="card-top">
+              <h3>Category Narrative Overhaul</h3>
+              <span class="highlight-badge">3x Enterprise Replies</span>
+            </div>
+            <p class="card-desc">
+              Distilled 15 customer discovery calls into a flagship founder manifesto and sales-ready executive proof memos for a workflow API.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Positioning // Content</span>
+            <span class="action">View dossier &rarr;</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="ai-product" onclick="openDrawer('matchpulse')">
+          <div>
+            <div class="card-top">
+              <h3>MatchPulse AI</h3>
+              <span class="highlight-badge">94% Editorial Rating</span>
+            </div>
+            <p class="card-desc">
+              Autonomous telemetry agent turning 20,000 raw live match data points into human-caliber sports narratives under 4 seconds.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>AI Agents // LLMs</span>
+            <span class="action">View dossier &rarr;</span>
+          </div>
+        </div>
+
+        <div class="card" data-category="growth" onclick="openDrawer('activation-loop')">
+          <div>
+            <div class="card-top">
+              <h3>The First-Mile Loop</h3>
+              <span class="highlight-badge">+38% D-7 Retention</span>
+            </div>
+            <p class="card-desc">
+              Inverted a friction-heavy B2B onboarding flow into an instant value sandbox, collapsing time-to-value down to &lt;60 seconds.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Product Growth // UX</span>
+            <span class="action">View dossier &rarr;</span>
+          </div>
+        </div>
+
+        <div class="card full-width" data-category="ai-product" onclick="openDrawer('synthesis-brief')">
+          <div>
+            <div class="card-top">
+              <h3>Briefly: Intelligence Workspace</h3>
+              <span class="highlight-badge">Zero-Hallucination Guardrails</span>
+            </div>
+            <p class="card-desc">
+              AI-assisted competitive research pipeline combining daily web crawling with strict citation grounding to deliver executive-grade product briefings.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>RAG // Prototype // Evals</span>
+            <span class="action">View dossier &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div>
+        <span>&copy; 2026 Himanshu Singh</span>
+      </div>
+      <div>
+        <ul class="horizontal-list" style="gap: 1.2em; font-size: 0.88rem;">
+          <li><a href="https://linkedin.com/in/hiimanshu19x" target="_blank" rel="noopener noreferrer">linkedin</a></li>
+          <li><a href="mailto:himanshu@example.com">email</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-Over Dossier Reader (Modal Drawer) -->
+  <div id="drawer-backdrop" onclick="closeDrawer()"></div>
+
+  <aside id="drawer-panel">
+    <div class="drawer-header">
+      <div id="drawer-tag" class="drawer-header-tag">DOSSIER</div>
+      <button onclick="closeDrawer()" class="drawer-close-btn" aria-label="Close reader">
+        <span>close [esc]</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-content">
+      <div id="drawer-meta" class="drawer-meta"></div>
+      <div id="drawer-tags" class="drawer-tags"></div>
+      <h2 id="drawer-title" class="drawer-title"></h2>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </aside>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    initWorkFilter();
+  </script>
+</body>
+</html>
