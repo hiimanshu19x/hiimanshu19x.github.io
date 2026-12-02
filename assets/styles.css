@@ -1240,11 +1240,11 @@ footer {
 
   .nav-wrapper {
     margin-bottom: 1.15em;
-    padding-right: 2.75em;
+    padding-right: 2.5em;
   }
 
   ul.horizontal-list {
-    gap: 0.65em 1.05em;
+    gap: 0.5em 0.82em;
   }
 
   ul.horizontal-list li a,
@@ -1252,9 +1252,12 @@ footer {
     display: inline-flex;
     align-items: center;
     min-height: 32px;
+    font-size: 0.9rem;
   }
 
   .dropdown-menu {
+    left: auto;
+    right: 0;
     min-width: min(215px, calc(100vw - 2.5rem));
   }
 
