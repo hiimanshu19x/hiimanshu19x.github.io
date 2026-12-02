@@ -107,6 +107,7 @@ const articles = {
   // ---------------- WRITING / ESSAYS ----------------
   'essay-founder-voice': {
     type: 'writing',
+    slug: 'voice',
     date: '2026-08-14',
     readTime: '6 min read',
     tags: ['ghostwriting', 'b2b-saas'],
@@ -133,6 +134,7 @@ const articles = {
 
   'essay-founder-distribution': {
     type: 'writing',
+    slug: 'distribution',
     date: '2026-06-09',
     readTime: '7 min read',
     tags: ['ghostwriting', 'growth'],
@@ -160,6 +162,7 @@ const articles = {
 
   'essay-growth-playbook': {
     type: 'writing',
+    slug: 'playbook',
     date: '2026-01-09',
     readTime: '5 min read',
     tags: ['growth', 'ai-products'],
@@ -182,6 +185,7 @@ const articles = {
 
   'essay-editorial-taste': {
     type: 'writing',
+    slug: 'taste',
     date: '2025-11-24',
     readTime: '8 min read',
     tags: ['ai-products', 'storytelling'],
@@ -209,6 +213,7 @@ const articles = {
 
   'essay-retention': {
     type: 'writing',
+    slug: 'attention',
     date: '2025-10-18',
     readTime: '6 min read',
     tags: ['storytelling', 'b2b-saas'],
@@ -417,26 +422,23 @@ function initWritingSection(options = {}) {
       return;
     }
 
-    // Clean Moonwalk rows: Date + Title + Read time ONLY (tags appear inside reader drawer)
+    // Clean Moonwalk rows: Date + Title + Read time ONLY, linking directly to /<slug>/
+    const basePath = typeof options.basePath === 'string' ? options.basePath : '';
     postList.innerHTML = visible
-      .map(([key, item]) => `
-        <li class="post-item" data-article-key="${key}">
-          <div class="post-main-row">
-            <span class="post-date">${item.date}</span>
-            <div class="post-title-wrap">
-              <p class="post-title">${item.title}</p>
+      .map(([, item]) => `
+        <li class="post-item">
+          <a href="${basePath}${item.slug}/" class="post-row-link">
+            <div class="post-main-row">
+              <span class="post-date">${item.date}</span>
+              <div class="post-title-wrap">
+                <p class="post-title">${item.title}</p>
+              </div>
+              <span class="post-readtime">${item.readTime}</span>
             </div>
-            <span class="post-readtime">${item.readTime}</span>
-          </div>
+          </a>
         </li>
       `)
       .join('');
-
-    postList.querySelectorAll('.post-item').forEach((li) => {
-      li.addEventListener('click', () => {
-        openDrawer(li.getAttribute('data-article-key'));
-      });
-    });
   }
 
   function setFilter(nextTag) {
@@ -454,4 +456,83 @@ function initWritingSection(options = {}) {
 
   renderFilterBar();
   renderPosts();
+}
+
+// -------------------------------------------------------------
+// DEDICATED ESSAY PAGE RENDERER & SHARE CONTROLS
+// -------------------------------------------------------------
+function initEssayPage(key) {
+  const entries = getWritingEntries();
+  const idx = entries.findIndex(([k]) => k === key);
+  if (idx === -1) return;
+
+  const [, data] = entries[idx];
+  const shareUrl = `https://hiimanshu19x.github.io/${data.slug}`;
+
+  const titleEl = document.getElementById('essay-title');
+  const metaEl = document.getElementById('essay-meta');
+  const tagsEl = document.getElementById('essay-tags');
+  const bodyEl = document.getElementById('essay-body');
+  const shareUrlEl = document.getElementById('essay-share-url');
+  const navEl = document.getElementById('essay-nav');
+
+  if (titleEl) titleEl.textContent = data.title;
+  if (metaEl) metaEl.textContent = `${data.date} • ${data.readTime}`;
+  if (bodyEl) bodyEl.innerHTML = data.body;
+  if (shareUrlEl) shareUrlEl.textContent = `hiimanshu19x.github.io/${data.slug}`;
+
+  if (tagsEl && Array.isArray(data.tags)) {
+    tagsEl.innerHTML = data.tags
+      .map(
+        (t) =>
+          `<a href="../writing/#tag=${encodeURIComponent(t)}" class="article-tag" data-tag="${t}"><span class="tag-dot" data-tag="${t}"></span>#${t}</a>`
+      )
+      .join('');
+  }
+
+  // Wire Copy Link buttons (header & footer)
+  document.querySelectorAll('[data-copy-essay-link]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch {
+        const tmp = document.createElement('input');
+        tmp.value = shareUrl;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+      const label = btn.querySelector('.copy-label');
+      const prev = label ? label.textContent : btn.textContent;
+      btn.classList.add('copied');
+      if (label) label.textContent = 'copied!';
+      else btn.textContent = 'copied!';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        if (label) label.textContent = prev;
+        else btn.textContent = prev;
+      }, 1800);
+    });
+  });
+
+  // Wire Share on X links
+  document.querySelectorAll('[data-share-x]').forEach((link) => {
+    const intent = `https://x.com/intent/tweet?text=${encodeURIComponent(data.title)}&url=${encodeURIComponent(shareUrl)}`;
+    link.setAttribute('href', intent);
+  });
+
+  // Render Previous / Next navigation
+  if (navEl) {
+    const newer = idx > 0 ? entries[idx - 1][1] : null;
+    const older = idx < entries.length - 1 ? entries[idx + 1][1] : null;
+    let html = '';
+    if (older) {
+      html += `<a href="../${older.slug}/" class="post-nav-prev smooth-link"><span class="post-nav-label">&larr; older</span>${older.title}</a>`;
+    }
+    if (newer) {
+      html += `<a href="../${newer.slug}/" class="post-nav-next smooth-link"><span class="post-nav-label">newer &rarr;</span>${newer.title}</a>`;
+    }
+    navEl.innerHTML = html;
+  }
 }

@@ -171,7 +171,7 @@ ul.horizontal-list li {
    ------------------------------------------------------------- */
 .smooth-link,
 ul.horizontal-list li a,
-.page-content a:not(.tag):not(.back-link):not(.tag-filter-btn):not(.brand-link),
+.page-content a:not(.tag):not(.article-tag):not(.back-link):not(.tag-filter-btn):not(.brand-link):not(.post-row-link):not(.share-btn),
 .post-title,
 footer a {
   color: var(--links);
@@ -186,7 +186,7 @@ footer a {
 
 .smooth-link:hover,
 ul.horizontal-list li a:hover,
-.page-content a:not(.tag):not(.back-link):not(.tag-filter-btn):not(.brand-link):hover,
+.page-content a:not(.tag):not(.article-tag):not(.back-link):not(.tag-filter-btn):not(.brand-link):not(.post-row-link):not(.share-btn):hover,
 footer a:hover,
 .post-item:hover .post-title {
   background-size: 100% 1.5px;
@@ -466,11 +466,9 @@ p {
   flex-shrink: 0;
 }
 
-@media screen and (max-width: 580px) {
+@media screen and (max-width: 640px) {
   .status-badge {
-    font-size: 0.72rem;
-    line-height: 1.4;
-    padding: 0.45em 0.75em;
+    display: none;
   }
 }
 
@@ -1046,4 +1044,165 @@ footer {
   gap: 1.2em;
   font-family: var(--font-mono);
   font-size: 0.84rem;
+}
+
+/* -------------------------------------------------------------
+   DEDICATED ESSAY PAGE (Moonwalk Post Layout + Share Controls)
+   ------------------------------------------------------------- */
+.post-row-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background-image: none;
+}
+
+.essay-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  margin-top: 0.75em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.essay-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin-top: 1.1em;
+}
+
+.essay-tags .article-tag {
+  text-decoration: none;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.essay-tags .article-tag:hover {
+  background-color: var(--bg-secondary);
+  transform: translateY(-1px);
+}
+
+.share-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55em;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 0.28em 0.7em;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.share-btn:hover {
+  color: var(--links);
+  border-color: var(--links);
+  background-color: var(--bg-secondary);
+}
+
+.share-btn.copied {
+  color: #3fb950;
+  border-color: #3fb950;
+}
+
+.essay-body {
+  margin-top: 1.6em;
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.essay-body h4 {
+  margin-top: 1.75em;
+  margin-bottom: 0.5em;
+  color: var(--headings);
+  font-size: 1.1rem;
+}
+
+.essay-body ul {
+  padding-left: 1.25em;
+  margin: 0.9em 0;
+}
+
+.essay-body li {
+  margin: 0.45em 0;
+}
+
+.essay-share-footer {
+  margin-top: 2.5em;
+  padding: 1.1em 1.25em;
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em 1em;
+}
+
+.essay-share-url {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--headings);
+}
+
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5em;
+  margin-top: 2.2em;
+  padding-top: 1.4em;
+  border-top: 1px dashed var(--border);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.post-nav a {
+  max-width: 48%;
+}
+
+.post-nav-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.2em;
+}
+
+.post-nav-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+@media screen and (max-width: 600px) {
+  .post-nav {
+    flex-direction: column;
+    gap: 1.1em;
+  }
+  .post-nav a {
+    max-width: 100%;
+  }
+  .post-nav-next {
+    margin-left: 0;
+    text-align: left;
+  }
 }

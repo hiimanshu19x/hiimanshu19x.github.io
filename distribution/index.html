@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himanshu Singh</title>
+  <meta name="description" content="Most B2B SaaS blogs fail for a simple reason: they read like textbook entries written for search engines instead of honest notes written for buyers. People..." />
+
+  <!-- OpenGraph / Twitter Share Preview -->
+  <meta property="og:title" content="Founder-Led Distribution: Turning Product Opinions into Inbound B2B Pipeline" />
+  <meta property="og:description" content="Most B2B SaaS blogs fail for a simple reason: they read like textbook entries written for search engines instead of honest notes written for buyers. People..." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://hiimanshu19x.github.io/distribution" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@hiimanshu19x" />
+  <meta name="twitter:title" content="Founder-Led Distribution: Turning Product Opinions into Inbound B2B Pipeline" />
+  <meta name="twitter:description" content="Most B2B SaaS blogs fail for a simple reason: they read like textbook entries written for search engines instead of honest notes written for buyers. People..." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    (function() {
+      const stored = localStorage.getItem('theme');
+      if (stored === 'light' || stored === 'dark') {
+        document.documentElement.setAttribute('data-theme', stored);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+
+<body>
+  <div class="w">
+    <header>
+      <div class="top-right-theme-control">
+        <span class="theme-pill" id="theme-pill">[dark]</span>
+        <button aria-label="Toggle theme" class="theme-icon-btn" id="theme-button" title="Switch theme (Dark / Light)">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-wrapper">
+        <ul class="horizontal-list">
+          <li><a href="../">home</a></li>
+          <li><a href="../about/">about</a></li>
+          <li><a href="../work/">work</a></li>
+          <li><a href="../projects/">projects</a></li>
+          <li><a href="../writing/" class="active" aria-current="page">writing</a></li>
+
+          <li class="dropdown">
+            <span class="dropdown-trigger smooth-link" tabindex="0">
+              links
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+            <div class="dropdown-menu">
+              <a href="https://madeandmeasured.substack.com" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span>Substack</span>
+                <span class="dropdown-item-meta">made &amp; measured</span>
+              </a>
+              <a href="https://medium.com/@hiimanshu19x" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span>Medium</span>
+                <span class="dropdown-item-meta">essays</span>
+              </a>
+              <a href="https://x.com/hiimanshu19x" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span>X (Twitter)</span>
+                <span class="dropdown-item-meta">@hiimanshu19x</span>
+              </a>
+              <a href="https://linkedin.com/in/hiimanshu19x" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span>LinkedIn</span>
+                <span class="dropdown-item-meta">network</span>
+              </a>
+              <a href="https://github.com/hiimanshu19x" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                <span>GitHub</span>
+                <span class="dropdown-item-meta">code</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <a href="../writing/" class="back-link" aria-label="Back to writing">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+
+      <h1 id="essay-title">Founder-Led Distribution: Turning Product Opinions into Inbound B2B Pipeline</h1>
+
+      <div class="essay-meta-bar">
+        <span id="essay-meta">2026-06-09 &bull; 7 min read</span>
+        <div class="share-actions">
+          <button type="button" class="share-btn" data-copy-essay-link>
+            <span class="copy-label">copy link</span>
+          </button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="share-btn" data-share-x>
+            <span>share on x</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="essay-tags" class="essay-tags"></div>
+    </header>
+
+    <main class="page-content">
+      <article id="essay-body" class="essay-body"></article>
+
+      <div class="essay-share-footer">
+        <div>
+          <span style="font-size: 0.78rem; color: var(--text-secondary); display: block;">Share this essay</span>
+          <span id="essay-share-url" class="essay-share-url">hiimanshu19x.github.io/distribution</span>
+        </div>
+        <div class="share-actions">
+          <button type="button" class="share-btn" data-copy-essay-link>
+            <span class="copy-label">copy link</span>
+          </button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="share-btn" data-share-x>
+            <span>share on x</span>
+          </a>
+        </div>
+      </div>
+
+      <nav id="essay-nav" class="post-nav" aria-label="Essay navigation"></nav>
+    </main>
+
+    <footer>
+      <div>
+        <span>&copy; 2026 Himanshu Singh</span>
+      </div>
+      <div>
+        <ul class="horizontal-list" style="gap: 1.2em; font-size: 0.88rem;">
+          <li><a href="https://linkedin.com/in/hiimanshu19x" target="_blank" rel="noopener noreferrer">linkedin</a></li>
+          <li><a href="mailto:hiimanshusinghx@gmail.com">email</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    initEssayPage('essay-founder-distribution');
+  </script>
+</body>
+</html>
