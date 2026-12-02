@@ -8,12 +8,12 @@
    ------------------------------------------------------------- */
 
 const articles = {
-  // ---------------- WORK / PRODUCTS & CASE STUDIES ----------------
+  // ---------------- WORK / PRODUCTS ----------------
   'eatup': {
     type: 'work',
     category: 'products',
-    tag: 'PRODUCT // WINDOWS UTILITY & GROWTH',
-    meta: 'SEPTEMBER–NOVEMBER 2026 • DESKTOP + VERCEL • v1.0.7',
+    tag: 'PRODUCT // WINDOWS UTILITY',
+    meta: 'ELECTRON + REACT • MICROSOFT STORE & VERCEL',
     title: 'EatUp — Fast Windows Disk Space Analyzer & Cleanup App',
     tags: ['b2b-saas', 'growth'],
     body: `
@@ -23,15 +23,15 @@ const articles = {
 
       <h4>What It Is</h4>
       <p>
-        EatUp scans cluttered Windows drives into interactive treemap and sunburst charts so users can see what is taking up storage in seconds, pinpoint PC bottlenecks with EatUp Pulse, and safely remove junk files through the Windows Recycle Bin—without needing admin UAC prompts.
+        EatUp scans cluttered Windows drives into interactive treemap and sunburst charts so users can spot what is eating storage in seconds, diagnose PC bottlenecks, and safely clean junk files through the Windows Recycle Bin—without needing admin UAC prompts.
       </p>
 
-      <h4>Product &amp; Vercel Metrics</h4>
+      <h4>Key Metrics &amp; Highlights</h4>
       <ul>
-        <li><strong>Scanning Engine:</strong> Multi-threaded scanning across 1,200,000+ files in seconds while keeping memory under 300 MB RAM.</li>
-        <li><strong>Distribution:</strong> Published on the Microsoft Store (<code>9pg3x6tvz89q</code>) and direct installer (<code>v1.0.7</code>, 73.7 MB), with a free tier and a $5.99 lifetime Pro license.</li>
-        <li><strong>Vercel Production (<code>diskeatup.site</code>):</strong> 4/4 READY builds on <code>landing</code> + 3/3 READY builds on <code>eatup</code>, 361ms live response time, 2 serverless functions (<code>api/notify</code>, <code>api/webhook</code>), and Speed Insights + Web Analytics active (note: Vercel Hobby retains 31 days of Web Analytics, so early Sept–Oct launch views are outside the 31-day window).</li>
-        <li><strong>SEO &amp; Conversion Funnel:</strong> Custom comparison pages targeting WinDirStat, WizTree, and TreeSize alternatives plus <code>llms.txt</code> discovery.</li>
+        <li><strong>Speed &amp; Efficiency:</strong> Multi-threaded scanner processes <strong>1,200,000+ files in seconds</strong> while staying under <strong>300 MB RAM</strong>.</li>
+        <li><strong>Distribution &amp; Monetization:</strong> Shipped on the <strong>Microsoft Store</strong> and <strong>diskeatup.site</strong> with a free community tier and a <strong>$5.99 lifetime Pro license</strong>.</li>
+        <li><strong>Organic SEO &amp; AI Discovery:</strong> Built dedicated comparison pages targeting WinDirStat, WizTree, and TreeSize alternatives plus <code>llms.txt</code> for AI search visibility.</li>
+        <li><strong>Production Performance:</strong> Fast global edge delivery on Vercel (<strong>361ms</strong> response time) with automated webhook license fulfillment.</li>
       </ul>
 
       <div class="drawer-links">
@@ -46,7 +46,7 @@ const articles = {
     type: 'work',
     category: 'products',
     tag: 'PRODUCT // AI NEWS BRIEFING ENGINE',
-    meta: 'SEPTEMBER–NOVEMBER 2026 • REACT + VERCEL SERVERLESS • LIVE',
+    meta: 'REACT + VERCEL SERVERLESS • LIVE PRODUCTION',
     title: 'ReadAiNews — Hourly AI & Tech News Without the Noise',
     tags: ['ai-products', 'storytelling'],
     body: `
@@ -59,11 +59,11 @@ const articles = {
         ReadAiNews filters out clickbait and hype by pulling live AI and tech stories from 15 trusted newsrooms—including Reuters, Bloomberg, Financial Times, TechCrunch, MIT Tech Review, WIRED, Nature, and Science—and turning them into clean hourly batches of 5 concise summaries.
       </p>
 
-      <h4>Engineering &amp; Vercel Metrics</h4>
+      <h4>Key Metrics &amp; Highlights</h4>
       <ul>
-        <li><strong>Live Pipeline (<code>/api/news</code>):</strong> Verified live serverless run returned <strong>15/15 healthy RSS feeds</strong> and <strong>40 fresh stories</strong> (&lt;24h UTC) in <strong>1,544ms</strong>.</li>
-        <li><strong>Vercel Production (<code>readainews.vercel.app</code>):</strong> 4/4 READY production deployments on <code>iad1</code>, 16s average build time, 756ms app shell load (Web Analytics API not enabled on this Vercel project).</li>
-        <li><strong>Content Guardrails:</strong> Strict 180–200 word formatting, unique image verification, 90 curated fallback articles, and an interactive 26-term AI glossary.</li>
+        <li><strong>Live Source Reliability:</strong> Serverless pipeline fetches from <strong>15 premier newsrooms</strong> with <strong>100% source health (15/15)</strong>.</li>
+        <li><strong>Speed &amp; Freshness:</strong> Delivers <strong>40+ fresh daily stories</strong> (&lt;24h) in <strong>1.5s</strong> on Vercel, strictly trimmed to <strong>180–200 words</strong> per briefing.</li>
+        <li><strong>Editorial Guardrails:</strong> Verified canonical source links, unique image matching, 90 curated fallback articles, and an interactive 26-term AI glossary.</li>
       </ul>
 
       <div class="drawer-links">
@@ -77,7 +77,7 @@ const articles = {
     type: 'work',
     category: 'products',
     tag: 'PRODUCT // 3D WEBGL WORD GAME',
-    meta: 'SEPTEMBER 2026 • REACT 19 + THREE.JS + VERCEL • LIVE',
+    meta: 'REACT 19 + THREE.JS + VERCEL • LIVE PRODUCTION',
     title: 'Wordverse — Wordle Reimagined Inside a 3D Universe',
     tags: ['ai-products', 'growth'],
     body: `
@@ -87,83 +87,20 @@ const articles = {
 
       <h4>What It Is</h4>
       <p>
-        Wordverse turns the classic 5-letter daily word game into a living 3D diorama in the browser using Three.js and React Three Fiber. Typing words triggers weather, cosmic rays, lightning arcs, sakura rain, aurora borealis, and custom synthesized sound effects directly inside the scene.
+        Wordverse turns the classic 5-letter daily word game into a living 3D diorama in the browser using Three.js and React Three Fiber. Typing words triggers weather, cosmic rays, lightning arcs, sakura rain, aurora borealis, and synthesized audio directly inside the scene.
       </p>
 
-      <h4>Product &amp; Vercel Metrics</h4>
+      <h4>Key Metrics &amp; Highlights</h4>
       <ul>
-        <li><strong>3D World Engine:</strong> <strong>55</strong> curated semantic world reactions (<code>REACTIONS_CATALOG</code>) paired with a <strong>9,735-word</strong> dictionary and procedural Web Audio synthesizer.</li>
-        <li><strong>Vercel Production (<code>playwordverse.vercel.app</code>):</strong> 4/4 READY production deployments across custom aliases (<code>playwordverse.vercel.app</code>, <code>wordverse3d.vercel.app</code>, <code>thewordverse.vercel.app</code>, <code>wordverse-nu.vercel.app</code>), 11s build duration, and 669ms live response.</li>
-        <li><strong>Vercel Analytics (Hobby 30d window):</strong> Web Analytics &amp; Speed Insights active; 2 views / 2 unique visitors recorded in the latest trailing 30 days (Nov 2 – Dec 2, ~3 months after the Sep 7, 2026 launch).</li>
+        <li><strong>Interactive 3D Engine:</strong> Built <strong>55 live 3D world reactions</strong> paired with a <strong>9,735-word dictionary</strong> and procedural Web Audio sound design.</li>
+        <li><strong>Retention Mechanics:</strong> Timezone-aware daily puzzle rollovers, infinite practice mode, streak tracking, and a 3D galaxy archive of solved worlds.</li>
+        <li><strong>Fast Web Delivery:</strong> Lightweight Three.js + React 19 production bundle loading in <strong>~669ms</strong> on Vercel across desktop and mobile.</li>
       </ul>
 
       <div class="drawer-links">
         <a href="https://playwordverse.vercel.app" target="_blank" rel="noopener noreferrer" class="smooth-link">Play playwordverse.vercel.app &rarr;</a>
         <a href="https://github.com/hiimanshu19x/wordverse" target="_blank" rel="noopener noreferrer" class="smooth-link">GitHub Repo &rarr;</a>
       </div>
-    `
-  },
-
-  'founder-voice-engine': {
-    type: 'work',
-    category: 'ghostwriting',
-    tag: 'CASE STUDY // FOUNDER GHOSTWRITING',
-    meta: 'JULY 2026 • B2B SAAS • +310% INBOUND DEMO PIPELINE',
-    title: 'Founder Voice Engine: Growing an AI DevTool Founder on LinkedIn & X',
-    tags: ['ghostwriting', 'b2b-saas'],
-    body: `
-      <blockquote>
-        <p>"Buyers don't trust faceless SaaS brands anymore. They trust the builder who explains product decisions openly."</p>
-      </blockquote>
-
-      <h4>The Situation</h4>
-      <p>
-        A seed-stage AI developer tool founder had strong customer wins and clear opinions about the market, but no steady writing rhythm. Paid ads were expensive and generic blog posts weren't getting read.
-      </p>
-
-      <h4>How We Fixed It</h4>
-      <p>
-        We set up a simple weekly 30-minute call—similar to a post-match interview—to pull out real customer stories, engineering lessons, and honest takes, then turned them into crisp posts across LinkedIn, X, and Substack:
-      </p>
-      <ul>
-        <li><strong>Voice Guide:</strong> Captured how the founder actually talks and banned stiff AI phrases.</li>
-        <li><strong>Real Stories First:</strong> Turned internal notes and customer debugging wins into readable posts.</li>
-        <li><strong>Steady Cadence:</strong> Published 4–5 times a week without taking hours out of the founder's calendar.</li>
-      </ul>
-
-      <h4>Outcome</h4>
-      <p>
-        Grew monthly impressions from under 2k to 45k+ among engineering leaders and CTOs, helping drive a 3.1x jump in inbound demo requests over 90 days.
-      </p>
-    `
-  },
-
-  'category-memo': {
-    type: 'work',
-    category: 'ghostwriting',
-    tag: 'CASE STUDY // B2B POSITIONING & NARRATIVE',
-    meta: 'SEPTEMBER 2026 • B2B SAAS • 3X ENTERPRISE REPLIES',
-    title: 'Clearer Messaging: Rewriting a B2B Workflow API Story',
-    tags: ['ghostwriting', 'growth'],
-    body: `
-      <blockquote>
-        <p>"If your homepage sounds like every other AI startup, buyers only remember your price tag."</p>
-      </blockquote>
-
-      <h4>The Problem</h4>
-      <p>
-        An early B2B SaaS team was pitching themselves as an "AI-powered automation suite." Prospects nodded on calls and forgot what made them different ten minutes later.
-      </p>
-
-      <h4>The Change</h4>
-      <p>
-        We reviewed 15 customer calls, dropped the vague buzzwords, and wrote a clear founder letter plus 4 customer proof stories showing the real time and money wasted on broken manual handoffs.
-      </p>
-
-      <h4>Result</h4>
-      <p>
-        Cold outbound replies tripled, and prospects started referencing the founder's Substack post before even joining discovery calls.
-      </p>
     `
   },
 
@@ -517,26 +454,4 @@ function initWritingSection(options = {}) {
 
   renderFilterBar();
   renderPosts();
-}
-
-// -------------------------------------------------------------
-// WORK CATEGORY FILTER (Used on /work/ page)
-// -------------------------------------------------------------
-function initWorkFilter() {
-  const filterBar = document.getElementById('work-filter-bar');
-  const cards = document.querySelectorAll('#work-grid .card[data-category]');
-  if (!filterBar || cards.length === 0) return;
-
-  filterBar.querySelectorAll('.tag-filter-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const selected = btn.getAttribute('data-filter');
-      filterBar.querySelectorAll('.tag-filter-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      cards.forEach((card) => {
-        const match = selected === 'all' || card.getAttribute('data-category') === selected;
-        card.style.display = match ? 'flex' : 'none';
-      });
-    });
-  });
 }

@@ -440,11 +440,11 @@ p {
 /* Availability Indicator */
 .status-badge {
   display: inline-flex;
-  align-items: flex-start;
-  gap: 0.65em;
+  align-items: center;
+  gap: 0.6em;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  line-height: 1.55;
+  line-height: 1.45;
   color: var(--text-secondary);
   background-color: var(--bg-subtle);
   border: 1px solid var(--border);
@@ -464,7 +464,14 @@ p {
   border-radius: 50%;
   box-shadow: 0 0 0 2.5px rgba(63, 185, 80, 0.25);
   flex-shrink: 0;
-  margin-top: 0.42em;
+}
+
+@media screen and (max-width: 580px) {
+  .status-badge {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    padding: 0.45em 0.75em;
+  }
 }
 
 /* Cards Grid */
@@ -508,6 +515,7 @@ p {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  flex-wrap: wrap;
   gap: 0.5em;
   margin-bottom: 0.4em;
 }
@@ -531,13 +539,14 @@ p {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   font-size: 0.78rem;
   font-family: var(--font-mono);
   color: var(--text-secondary);
   border-top: 1px solid var(--border-subtle);
   padding-top: 0.7em;
   margin-top: auto;
-  gap: 0.75em;
+  gap: 0.5em 0.75em;
 }
 
 .card-footer .action {

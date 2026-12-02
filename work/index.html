@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Himanshu Singh</title>
-  <meta name="description" content="Shipped products (EatUp, ReadAiNews, Wordverse) and ghostwriting case studies by Himanshu Singh." />
+  <meta name="description" content="Shipped products by Himanshu Singh: EatUp, ReadAiNews, and Wordverse." />
 
   <meta property="og:title" content="Himanshu Singh" />
-  <meta property="og:description" content="EatUp, ReadAiNews, Wordverse, and founder ghostwriting case studies." />
+  <meta property="og:description" content="EatUp, ReadAiNews, and Wordverse — built and shipped." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hiimanshu19x.github.io/work/" />
   <meta name="twitter:card" content="summary" />
@@ -102,42 +102,25 @@
 
       <h1>Work</h1>
       <p style="color: var(--text-secondary); margin-top: 0.3em; margin-bottom: 0;">
-        Live products I built and shipped on Vercel alongside founder ghostwriting work.
+        Live products I built and shipped. Click any card for metrics and details.
       </p>
     </header>
 
     <main class="page-content">
       <div class="section-label" style="margin-top: 0;">
-        <span>FILTER BY CATEGORY</span>
-        <span class="meta">click any card for full metrics</span>
-      </div>
-
-      <div id="work-filter-bar" class="tag-filter-bar" aria-label="Filter projects">
-        <button type="button" class="tag-filter-btn active" data-filter="all">
-          <span>all</span>
-          <span class="tag-count">5</span>
-        </button>
-        <button type="button" class="tag-filter-btn" data-filter="products">
-          <span class="tag-dot" data-tag="ai-products"></span>
-          <span>products</span>
-          <span class="tag-count">3</span>
-        </button>
-        <button type="button" class="tag-filter-btn" data-filter="ghostwriting">
-          <span class="tag-dot" data-tag="ghostwriting"></span>
-          <span>ghostwriting</span>
-          <span class="tag-count">2</span>
-        </button>
+        <span>SHIPPED PRODUCTS</span>
+        <span class="meta">click any card to inspect</span>
       </div>
 
       <div id="work-grid" class="cards-grid">
-        <div class="card" data-category="products" onclick="openDrawer('eatup')">
+        <div class="card" onclick="openDrawer('eatup')">
           <div>
             <div class="card-top">
               <h3>EatUp</h3>
-              <span class="highlight-badge">1.2M+ Files &bull; 361ms</span>
+              <span class="highlight-badge">1.2M+ Files &bull; &lt;300MB RAM</span>
             </div>
             <p class="card-desc">
-              Windows disk analyzer &amp; cleanup app built with Electron and treemaps (&lt;300MB RAM, no admin prompt). Live on Microsoft Store + Vercel (4/4 ready deploys on diskeatup.site).
+              Fast Windows disk analyzer &amp; cleanup app built with Electron and interactive treemaps. Scans 1.2M+ files without admin prompts, shipped on Microsoft Store and diskeatup.site.
             </p>
           </div>
           <div class="card-footer">
@@ -146,14 +129,14 @@
           </div>
         </div>
 
-        <div class="card" data-category="products" onclick="openDrawer('readainews')">
+        <div class="card" onclick="openDrawer('readainews')">
           <div>
             <div class="card-top">
               <h3>ReadAiNews</h3>
               <span class="highlight-badge">15/15 Sources &bull; 1.5s API</span>
             </div>
             <p class="card-desc">
-              Hourly AI &amp; tech briefing app summarizing 40+ fresh stories daily from 15 premier newsrooms into 180–200 word reads via Vercel serverless (4/4 ready deploys).
+              Hourly AI &amp; tech briefing app summarizing 40+ fresh stories daily from 15 premier newsrooms into 180–200 word reads via Vercel serverless with zero clickbait.
             </p>
           </div>
           <div class="card-footer">
@@ -162,51 +145,19 @@
           </div>
         </div>
 
-        <div class="card full-width" data-category="products" onclick="openDrawer('wordverse')">
+        <div class="card full-width" onclick="openDrawer('wordverse')">
           <div>
             <div class="card-top">
               <h3>Wordverse</h3>
               <span class="highlight-badge">55 3D Worlds &bull; 9.7k Words</span>
             </div>
             <p class="card-desc">
-              Wordle reimagined inside a 3D Three.js miniature universe. Every 5-letter guess triggers live weather, celestial, or elemental reactions across 55 effects and 9,735 valid words (4/4 Vercel deploys; 2 views in the trailing 30d Hobby window).
+              Wordle reimagined inside a 3D Three.js miniature universe. Every 5-letter guess triggers live weather, celestial, or elemental reactions across 55 effects and 9,735 valid words.
             </p>
           </div>
           <div class="card-footer">
             <span>Three.js // WebGL // playwordverse.vercel.app</span>
             <span class="action">View details &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card" data-category="ghostwriting" onclick="openDrawer('founder-voice-engine')">
-          <div>
-            <div class="card-top">
-              <h3>Founder Voice Engine</h3>
-              <span class="highlight-badge">+310% Inbound Pipeline</span>
-            </div>
-            <p class="card-desc">
-              Weekly interviews and LinkedIn/X writing engine taking a seed-stage AI DevTool founder from &lt;2k to 45k monthly impressions.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span>Ghostwriting // B2B SaaS</span>
-            <span class="action">View dossier &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card" data-category="ghostwriting" onclick="openDrawer('category-memo')">
-          <div>
-            <div class="card-top">
-              <h3>Clearer Messaging</h3>
-              <span class="highlight-badge">3x Enterprise Replies</span>
-            </div>
-            <p class="card-desc">
-              Reviewed 15 customer calls and rewrote a B2B workflow API's founder story and 4 proof case studies in plain English.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span>Positioning // Content</span>
-            <span class="action">View dossier &rarr;</span>
           </div>
         </div>
       </div>
@@ -246,8 +197,5 @@
   </aside>
 
   <script src="../assets/app.js"></script>
-  <script>
-    initWorkFilter();
-  </script>
 </body>
 </html>
