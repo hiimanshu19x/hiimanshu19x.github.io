@@ -567,6 +567,132 @@ p {
   white-space: nowrap;
 }
 
+/* Newsletter Spotlight (Made & Measured) */
+.newsletter-spotlight {
+  padding: 1.25em 1.4em;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--links);
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  margin: 1.1em 0 1.6em 0;
+}
+
+.newsletter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-bottom: 0.45em;
+}
+
+.newsletter-top h3 {
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--headings);
+  margin: 0;
+}
+
+.newsletter-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0.4em 0 0.85em 0;
+  line-height: 1.6;
+}
+
+.newsletter-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Clean Career Experience List */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0.6em 0 0.5em 0;
+}
+
+.experience-item {
+  padding: 1.05em 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.experience-item:first-child {
+  padding-top: 0.4em;
+}
+
+.experience-item:last-child {
+  border-bottom: none;
+}
+
+.experience-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4em 1em;
+}
+
+.experience-role-wrap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4em 0.65em;
+}
+
+.experience-role {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--headings);
+  margin: 0;
+}
+
+.experience-company {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--links);
+}
+
+.experience-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+
+.experience-dates {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.experience-summary {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0.45em 0 0 0;
+  line-height: 1.6;
+}
+
+.experience-bullets {
+  margin: 0.55em 0 0 0;
+  padding-left: 1.2em;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.experience-bullets li {
+  margin: 0.35em 0;
+  line-height: 1.6;
+}
+
 /* -------------------------------------------------------------
    TAG FILTER BAR (Writing & Work pages) & READER TAGS
    ------------------------------------------------------------- */
