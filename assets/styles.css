@@ -972,23 +972,35 @@ footer {
 }
 
 .drawer-content {
-  padding: 2em 1.8em;
+  padding: 1.35em 1.8em 2em 1.8em;
   overflow-y: auto;
   flex: 1;
 }
 
 .drawer-meta {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
-  margin-bottom: 0.8em;
+  margin-bottom: 0.55em;
+}
+
+.drawer-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6em 1em;
+  margin-bottom: 0.9em;
 }
 
 .drawer-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45em;
-  margin-bottom: 1.1em;
+}
+
+.drawer-actions-row .share-actions {
+  margin-left: auto;
 }
 
 .drawer-title {
