@@ -4,11 +4,12 @@
    top-right theme toggle, dropdown, tag selector, and dossier drawer
    ------------------------------------------------------------- */
 :root {
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  --radius-md: 0.65rem;
+  --radius-lg: 0.9rem;
 }
 
 /* 1. Dark Theme (Matte Black) */
@@ -113,9 +114,9 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.68;
   margin: 0;
   min-height: 100%;
   overflow-x: hidden;
@@ -192,6 +193,8 @@ ul.horizontal-list li a,
 .page-content a:not(.tag):not(.article-tag):not(.back-link):not(.tag-filter-btn):not(.brand-link):not(.post-row-link):not(.share-btn),
 .post-title,
 footer a {
+  font-family: var(--font-sans);
+  font-weight: 500;
   color: var(--links);
   text-decoration: none;
   background-image: linear-gradient(var(--links), var(--links));
@@ -378,22 +381,22 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: clamp(1.85rem, 1.5rem + 1.6vw, 2.35rem);
-  letter-spacing: -0.025em;
+  font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.45rem);
+  letter-spacing: -0.03em;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.14;
   margin-top: 0;
 }
 
 h2 {
-  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem);
-  letter-spacing: -0.02em;
-  font-weight: 600;
+  font-size: clamp(1.32rem, 1.1rem + 0.8vw, 1.65rem);
+  letter-spacing: -0.025em;
+  font-weight: 700;
 }
 
 h3 {
   font-size: 1.15rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   font-weight: 600;
   margin-top: 0;
 }
@@ -476,8 +479,8 @@ p {
 .cards-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1em;
-  margin: 1.2em 0;
+  gap: 1.15em;
+  margin: 1.25em 0;
 }
 
 @media (min-width: 640px) {
@@ -490,10 +493,11 @@ p {
 }
 
 .card {
-  padding: 1.25em 1.35em;
+  position: relative;
+  padding: 1.35em 1.45em 1.15em 1.45em;
   border: 1px solid var(--border);
   background-color: var(--bg-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-sizing: border-box;
   text-align: left;
   font-size: 0.95rem;
@@ -501,12 +505,47 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+  transition: border-color 0.22s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .card:hover {
   border-color: var(--links);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -16px rgba(15, 23, 42, 0.22);
+}
+
+html[data-theme="dark"] .card:hover {
+  background-color: #0b0b0b;
+  box-shadow: 0 14px 30px -16px rgba(56, 189, 248, 0.16);
+}
+
+.card-eyebrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 0.75em;
+}
+
+.card-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.card-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+  flex-shrink: 0;
 }
 
 .card-top {
@@ -515,42 +554,91 @@ p {
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 0.5em;
-  margin-bottom: 0.4em;
+  margin-bottom: 0.35em;
 }
 
 .card h3 {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--headings);
-  margin: 0;
+  margin: 0 0 0.4em 0;
 }
 
 .card-desc {
-  font-size: 0.88rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
   color: var(--text-secondary);
-  margin: 0.4em 0 1em 0;
-  line-height: 1.6;
+  margin: 0 0 1.05em 0;
+  line-height: 1.62;
+}
+
+.card-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-bottom: 1.05em;
+}
+
+.spec-chip {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  padding: 0.2em 0.58em;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .card-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   font-size: 0.78rem;
-  font-family: var(--font-mono);
   color: var(--text-secondary);
   border-top: 1px solid var(--border-subtle);
-  padding-top: 0.7em;
+  padding-top: 0.8em;
   margin-top: auto;
-  gap: 0.5em 0.75em;
+  gap: 0.75em;
+}
+
+.card-domain {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .card-footer .action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
   color: var(--links);
   font-weight: 500;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card-footer .action-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.card:hover .card-footer .action-arrow {
+  transform: translateX(3px);
+}
+
+.card:hover .card-footer .action {
+  color: var(--links-hover);
 }
 
 /* Highlight badge (Moonwalk style) */
@@ -558,11 +646,12 @@ p {
   background-color: var(--highlight);
   color: var(--highlight-text);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 600;
-  padding: 0.15em 0.5em;
+  padding: 0.18em 0.55em;
   border-radius: var(--radius-sm);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Newsletter Spotlight (Made & Measured) */
@@ -1030,13 +1119,16 @@ footer {
 }
 
 .drawer-body {
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
   line-height: 1.75;
   color: var(--text);
 }
 
 .drawer-body h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.015em;
   margin-top: 1.5em;
   margin-bottom: 0.4em;
   color: var(--headings);
@@ -1139,17 +1231,20 @@ footer {
 
 .essay-body {
   margin-top: 1.6em;
-  font-family: var(--font-mono);
-  font-size: 0.96rem;
-  line-height: 1.8;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.78;
   color: var(--text);
 }
 
 .essay-body h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.015em;
   margin-top: 1.75em;
   margin-bottom: 0.5em;
   color: var(--headings);
-  font-size: 1.1rem;
+  font-size: 1.14rem;
 }
 
 .essay-body ul {
@@ -1273,7 +1368,12 @@ footer {
 
   .card,
   .newsletter-spotlight {
-    padding: 1.05em 1.1em;
+    padding: 1.1em 1.15em;
+  }
+
+  .card-eyebrow {
+    flex-wrap: wrap;
+    gap: 0.4em;
   }
 
   .tag-filter-bar {
@@ -1329,7 +1429,7 @@ footer {
 
   .drawer-body,
   .essay-body {
-    font-size: 0.9rem;
+    font-size: 0.96rem;
     line-height: 1.72;
   }
 
@@ -1343,6 +1443,7 @@ footer {
   .card:hover {
     transform: none;
     border-color: var(--border);
+    box-shadow: none;
   }
   .card:active {
     transform: scale(0.99);

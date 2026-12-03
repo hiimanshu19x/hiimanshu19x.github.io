@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     (function() {
@@ -114,49 +114,67 @@
       <div id="work-grid" class="cards-grid">
         <div class="card" onclick="openDrawer('eatup')">
           <div>
-            <div class="card-top">
-              <h3>EatUp</h3>
+            <div class="card-eyebrow">
+              <span class="card-category"><span class="card-live-dot" aria-hidden="true"></span>DESKTOP APP</span>
               <span class="highlight-badge">1.2M+ Files &bull; &lt;300MB RAM</span>
             </div>
+            <h3>EatUp</h3>
             <p class="card-desc">
               Fast Windows disk analyzer &amp; cleanup app built with Electron and interactive treemaps. Scans 1.2M+ files without admin prompts, shipped on Microsoft Store and diskeatup.site.
             </p>
+            <div class="card-specs">
+              <span class="spec-chip">Microsoft Store</span>
+              <span class="spec-chip">Electron + React</span>
+              <span class="spec-chip">$5.99 Pro</span>
+            </div>
           </div>
           <div class="card-footer">
-            <span>Windows App // diskeatup.site</span>
-            <span class="action">View details &rarr;</span>
+            <span class="card-domain">diskeatup.site</span>
+            <span class="action">View details <span class="action-arrow">&rarr;</span></span>
           </div>
         </div>
 
         <div class="card" onclick="openDrawer('readainews')">
           <div>
-            <div class="card-top">
-              <h3>ReadAiNews</h3>
+            <div class="card-eyebrow">
+              <span class="card-category"><span class="card-live-dot" aria-hidden="true"></span>AI BRIEFING</span>
               <span class="highlight-badge">15/15 Sources &bull; 1.5s API</span>
             </div>
+            <h3>ReadAiNews</h3>
             <p class="card-desc">
               Hourly AI &amp; tech briefing app summarizing 40+ fresh stories daily from 15 premier newsrooms into 180–200 word reads via Vercel serverless with zero clickbait.
             </p>
+            <div class="card-specs">
+              <span class="spec-chip">40+ Daily Stories</span>
+              <span class="spec-chip">180–200w Briefs</span>
+              <span class="spec-chip">Zero Clickbait</span>
+            </div>
           </div>
           <div class="card-footer">
-            <span>AI News // readainews.vercel.app</span>
-            <span class="action">View details &rarr;</span>
+            <span class="card-domain">readainews.vercel.app</span>
+            <span class="action">View details <span class="action-arrow">&rarr;</span></span>
           </div>
         </div>
 
         <div class="card full-width" onclick="openDrawer('wordverse')">
           <div>
-            <div class="card-top">
-              <h3>Wordverse</h3>
+            <div class="card-eyebrow">
+              <span class="card-category"><span class="card-live-dot" aria-hidden="true"></span>3D WEB GAME</span>
               <span class="highlight-badge">55 3D Worlds &bull; 9.7k Words</span>
             </div>
+            <h3>Wordverse</h3>
             <p class="card-desc">
               Wordle reimagined inside a 3D Three.js miniature universe. Every 5-letter guess triggers live weather, celestial, or elemental reactions across 55 effects and 9,735 valid words.
             </p>
+            <div class="card-specs">
+              <span class="spec-chip">Three.js + WebGL</span>
+              <span class="spec-chip">Procedural Audio</span>
+              <span class="spec-chip">Daily Puzzles</span>
+            </div>
           </div>
           <div class="card-footer">
-            <span>Three.js // WebGL // playwordverse.vercel.app</span>
-            <span class="action">View details &rarr;</span>
+            <span class="card-domain">playwordverse.vercel.app</span>
+            <span class="action">View details <span class="action-arrow">&rarr;</span></span>
           </div>
         </div>
       </div>
