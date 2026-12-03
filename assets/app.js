@@ -1,6 +1,6 @@
 /* -------------------------------------------------------------
    SHARED PORTFOLIO DATA & INTERACTIVE CONTROLLERS
-   - Projects (EatUp, ReadAiNews, Wordverse + Ghostwriting Work)
+   - Projects (EatUp, ReadAiNews, Wordverse, Writely + Ghostwriting Work)
    - Writing Essays Database
    - Dual Theme Switcher (Matte Dark & Light)
    - Tag Filter Engine (/writing/ only)
@@ -100,6 +100,38 @@ const articles = {
       <div class="drawer-links">
         <a href="https://playwordverse.vercel.app" target="_blank" rel="noopener noreferrer" class="smooth-link">Play playwordverse.vercel.app &rarr;</a>
         <a href="https://github.com/hiimanshu19x/wordverse" target="_blank" rel="noopener noreferrer" class="smooth-link">GitHub Repo &rarr;</a>
+      </div>
+    `
+  },
+
+  'writely': {
+    type: 'work',
+    category: 'products',
+    tag: 'PRODUCT // MINIMAL NOTE TAKER',
+    meta: 'NEXT.JS + TIPTAP + INDEXEDDB • OFFLINE PWA',
+    title: 'Writely — Minimal, Local-First Workspace for Deep Writing',
+    tags: ['ai-products', 'storytelling'],
+    body: `
+      <blockquote>
+        <p>"A calm, distraction-free markdown workspace built for thinking and drafting—with zero accounts, zero cloud lock-in, and zero interface noise."</p>
+      </blockquote>
+
+      <h4>What Makes It Minimally Better</h4>
+      <p>
+        Most note-taking apps start simple and slowly turn into bloated team wikis behind logins, paywalls, and syncing delays. Writely strips all of that back to give writers a quiet, macOS-grade workspace right in the browser.
+      </p>
+
+      <h4>Core Features &amp; Craft</h4>
+      <ul>
+        <li><strong>True Local-First Privacy:</strong> Every folder, note, and keystroke writes directly into your browser's persistent <strong>IndexedDB</strong> (via Dexie.js). Nothing leaves your device, launch is instant, and closing tabs never loses work.</li>
+        <li><strong>Offline PWA App:</strong> Installable directly as a standalone desktop or mobile app without browser chrome—works cleanly even with zero internet connection.</li>
+        <li><strong>8 Tuned Themes &amp; 11 Fonts:</strong> Switch seamlessly between Light, Sepia, pure <code>#000000</code> OLED Black, Nord, Forest Pine, Midnight Blue, Dark, and Cyberpunk paired with SF Pro, Inter, DM Sans, Merriweather, Playfair Display, Lora, or JetBrains Mono.</li>
+        <li><strong>Zero-Clutter Editorial Flow:</strong> Smooth sliding formatting bar, keyboard shortcuts, fading borderless scrollbars, and one-click export to <strong>Markdown (<code>.md</code>)</strong>, HTML, plain text, or full JSON backup.</li>
+      </ul>
+
+      <div class="drawer-links">
+        <a href="https://usewritely.vercel.app" target="_blank" rel="noopener noreferrer" class="smooth-link">Open usewritely.vercel.app &rarr;</a>
+        <a href="https://github.com/hiimanshu19x/writely" target="_blank" rel="noopener noreferrer" class="smooth-link">GitHub Repo &rarr;</a>
       </div>
     `
   },
