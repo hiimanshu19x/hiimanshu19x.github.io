@@ -96,48 +96,28 @@
         </ul>
       </div>
 
-      <a href="../writing/" class="back-link" aria-label="Back to writing">
+      <a href="../" class="back-link" aria-label="Back to home">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </a>
 
-      <h1 id="essay-title">The Zero-to-One Growth Playbook for Solo AI Builders</h1>
-
-      <div class="essay-meta-bar">
-        <span id="essay-meta">2026-01-09 &bull; 5 min read</span>
-        <div class="share-actions">
-          <button type="button" class="share-btn" data-copy-essay-link>
-            <span class="copy-label">copy link</span>
-          </button>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="share-btn" data-share-x>
-            <span>share on x</span>
-          </a>
-        </div>
-      </div>
-
-      <div id="essay-tags" class="essay-tags"></div>
+      <h1>Writing</h1>
+      <p style="color: var(--text-secondary); margin-top: 0.3em; margin-bottom: 0;">
+        Essays on founder ghostwriting, B2B SaaS, product taste, and clear writing. Also on <a href="https://madeandmeasured.substack.com" target="_blank" rel="noopener noreferrer">Made &amp; Measured</a>.
+      </p>
     </header>
 
     <main class="page-content">
-      <article id="essay-body" class="essay-body"></article>
-
-      <div class="essay-share-footer">
-        <div>
-          <span style="font-size: 0.78rem; color: var(--text-secondary); display: block;">Share this essay</span>
-          <span id="essay-share-url" class="essay-share-url">hiimanshu19x.github.io/playbook</span>
+      <section>
+        <div class="section-label" style="margin-top: 0;">
+          <span>ALL ESSAYS</span>
+          <span id="writing-filter-status" class="meta"></span>
         </div>
-        <div class="share-actions">
-          <button type="button" class="share-btn" data-copy-essay-link>
-            <span class="copy-label">copy link</span>
-          </button>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="share-btn" data-share-x>
-            <span>share on x</span>
-          </a>
-        </div>
-      </div>
 
-      <nav id="essay-nav" class="post-nav" aria-label="Essay navigation"></nav>
+        <div id="writing-filter-bar" class="tag-filter-bar" aria-label="Filter essays by tag"></div>
+        <ul id="writing-list" class="post-list"></ul>
+      </section>
     </main>
 
     <footer>
@@ -153,9 +133,33 @@
     </footer>
   </div>
 
+  <!-- Slide-Over Dossier Reader (Blurred Backdrop) -->
+  <div id="drawer-backdrop" class="active no-transition" onclick="closeDrawer()"></div>
+
+  <aside id="drawer-panel" class="active no-transition">
+    <div class="drawer-header">
+      <div id="drawer-tag" class="drawer-header-tag">ESSAY</div>
+      <button onclick="closeDrawer()" class="drawer-close-btn" aria-label="Close reader">
+        <span>close <span class="esc-hint">[esc]</span></span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-content">
+      <div id="drawer-meta" class="drawer-meta"></div>
+      <h2 id="drawer-title" class="drawer-title"></h2>
+      <div id="drawer-actions-row" class="drawer-actions-row">
+        <div id="drawer-tags" class="drawer-tags"></div>
+        <div id="drawer-share-actions" class="share-actions"></div>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </aside>
+
   <script src="../assets/app.js"></script>
   <script>
-    initEssayPage('essay-growth-playbook');
+    initWritingSection({ showFilterBar: true, syncHash: false, basePath: '../' });
+    initEssayDossier('essay-growth-playbook');
   </script>
 </body>
 </html>

@@ -312,23 +312,33 @@ const backdrop = document.getElementById('drawer-backdrop');
 const panel = document.getElementById('drawer-panel');
 const drawerTag = document.getElementById('drawer-tag');
 const drawerMeta = document.getElementById('drawer-meta');
+const drawerActionsRow = document.getElementById('drawer-actions-row');
 const drawerTags = document.getElementById('drawer-tags');
 const drawerShareActions = document.getElementById('drawer-share-actions');
 const drawerTitle = document.getElementById('drawer-title');
 const drawerBody = document.getElementById('drawer-body');
+const drawerContent = panel ? panel.querySelector('.drawer-content') : null;
 let activeDrawerReturnUrl = null;
 
 function openDrawer(key, options = {}) {
   const data = articles[key];
   if (!data || !backdrop || !panel) return;
 
+  if (options.instant) {
+    backdrop.classList.add('no-transition');
+    panel.classList.add('no-transition');
+  }
+
   drawerTag.textContent = data.tag;
   drawerMeta.textContent = data.meta;
   drawerTitle.textContent = data.title;
   drawerBody.innerHTML = data.body;
+  if (drawerContent) drawerContent.scrollTop = 0;
 
+  let hasTags = false;
   if (drawerTags) {
     if (Array.isArray(data.tags) && data.tags.length > 0) {
+      hasTags = true;
       drawerTags.innerHTML = data.tags
         .map(t => `<span class="article-tag" data-tag="${t}"><span class="tag-dot" data-tag="${t}"></span>#${t}</span>`)
         .join('');
@@ -339,8 +349,10 @@ function openDrawer(key, options = {}) {
     }
   }
 
+  let hasShare = false;
   if (drawerShareActions) {
     if (data.slug) {
+      hasShare = true;
       const shareUrl = `https://hiimanshu19x.github.io/${data.slug}`;
       const intent = `https://x.com/intent/tweet?text=${encodeURIComponent(data.title)}&url=${encodeURIComponent(shareUrl)}`;
       drawerShareActions.innerHTML = `
@@ -360,7 +372,13 @@ function openDrawer(key, options = {}) {
     }
   }
 
-  if (options.pushUrl && data.slug && window.location.protocol !== 'file:') {
+  if (drawerActionsRow) {
+    drawerActionsRow.style.display = hasTags || hasShare ? 'flex' : 'none';
+  }
+
+  if (options.returnUrl) {
+    activeDrawerReturnUrl = options.returnUrl;
+  } else if (options.pushUrl && data.slug && window.location.protocol !== 'file:') {
     if (!activeDrawerReturnUrl) {
       activeDrawerReturnUrl = window.location.href;
     }
@@ -374,12 +392,21 @@ function openDrawer(key, options = {}) {
   panel.classList.add('active');
   document.documentElement.style.overflow = 'hidden';
   document.body.style.overflow = 'hidden';
+
+  if (options.instant) {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('no-transition');
+        panel.classList.remove('no-transition');
+      });
+    });
+  }
 }
 
 function closeDrawer(fromPopState = false) {
   if (!backdrop || !panel) return;
-  backdrop.classList.remove('active');
-  panel.classList.remove('active');
+  backdrop.classList.remove('no-transition', 'active');
+  panel.classList.remove('no-transition', 'active');
   document.documentElement.style.overflow = '';
   document.body.style.overflow = '';
 
@@ -593,6 +620,16 @@ function initWritingSection(options = {}) {
 
   renderFilterBar();
   renderPosts();
+}
+
+// -------------------------------------------------------------
+// DEDICATED ESSAY PERMALINK LOADER (Opens blurred Dossier Drawer)
+// -------------------------------------------------------------
+function initEssayDossier(key) {
+  openDrawer(key, {
+    instant: true,
+    returnUrl: '../writing/'
+  });
 }
 
 // -------------------------------------------------------------

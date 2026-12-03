@@ -274,18 +274,18 @@
     <div class="drawer-header">
       <div id="drawer-tag" class="drawer-header-tag">DOSSIER</div>
       <button onclick="closeDrawer()" class="drawer-close-btn" aria-label="Close reader">
-        <span>close [esc]</span>
+        <span>close <span class="esc-hint">[esc]</span></span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
     <div class="drawer-content">
       <div id="drawer-meta" class="drawer-meta"></div>
-      <div class="drawer-actions-row">
+      <h2 id="drawer-title" class="drawer-title"></h2>
+      <div id="drawer-actions-row" class="drawer-actions-row">
         <div id="drawer-tags" class="drawer-tags"></div>
         <div id="drawer-share-actions" class="share-actions"></div>
       </div>
-      <h2 id="drawer-title" class="drawer-title"></h2>
       <div id="drawer-body" class="drawer-body"></div>
     </div>
   </aside>
