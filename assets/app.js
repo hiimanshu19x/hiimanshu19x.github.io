@@ -13,7 +13,7 @@ const articles = {
     type: 'work',
     category: 'products',
     tag: 'PRODUCT // WINDOWS UTILITY',
-    meta: 'ELECTRON + REACT • MICROSOFT STORE & VERCEL',
+    meta: '',
     title: 'EatUp — Fast Windows Disk Space Analyzer & Cleanup App',
     tags: ['b2b-saas', 'growth'],
     body: `
@@ -26,18 +26,17 @@ const articles = {
         EatUp scans cluttered Windows drives into interactive treemap and sunburst charts so users can spot what is eating storage in seconds, diagnose PC bottlenecks, and safely clean junk files through the Windows Recycle Bin—without needing admin UAC prompts.
       </p>
 
-      <h4>Key Metrics &amp; Highlights</h4>
+      <h4>Key Features</h4>
       <ul>
-        <li><strong>Speed &amp; Efficiency:</strong> Multi-threaded scanner processes <strong>1,200,000+ files in seconds</strong> while staying under <strong>300 MB RAM</strong>.</li>
-        <li><strong>Distribution &amp; Monetization:</strong> Shipped on the <strong>Microsoft Store</strong> and <strong>diskeatup.site</strong> with a free community tier and a <strong>$5.99 lifetime Pro license</strong>.</li>
-        <li><strong>Organic SEO &amp; AI Discovery:</strong> Built dedicated comparison pages targeting WinDirStat, WizTree, and TreeSize alternatives plus <code>llms.txt</code> for AI search visibility.</li>
-        <li><strong>Production Performance:</strong> Fast global edge delivery on Vercel (<strong>361ms</strong> response time) with automated webhook license fulfillment.</li>
+        <li><strong>Visual Drive Mapping:</strong> Interactive treemap and sunburst breakdowns highlight the largest folders, apps, and forgotten files across cluttered Windows drives.</li>
+        <li><strong>Safe Standard-User Cleanup:</strong> Scans local disks without triggering admin UAC prompts and sends removed junk safely through the Windows Recycle Bin.</li>
+        <li><strong>Simple Distribution &amp; Upgrade:</strong> Available directly via the <strong>Microsoft Store</strong> and <strong>diskeatup.site</strong> with a free community tier and an optional <strong>$5.99 lifetime Pro license</strong>.</li>
+        <li><strong>Search &amp; AI Discovery:</strong> Built dedicated comparison pages for WinDirStat, WizTree, and TreeSize users alongside <code>llms.txt</code> discovery.</li>
       </ul>
 
       <div class="drawer-links">
         <a href="https://diskeatup.site" target="_blank" rel="noopener noreferrer" class="smooth-link">Visit diskeatup.site &rarr;</a>
         <a href="https://apps.microsoft.com/detail/9pg3x6tvz89q" target="_blank" rel="noopener noreferrer" class="smooth-link">Microsoft Store &rarr;</a>
-        <a href="https://github.com/hiimanshu19x/eatup" target="_blank" rel="noopener noreferrer" class="smooth-link">GitHub Repo &rarr;</a>
       </div>
     `
   },
@@ -46,7 +45,7 @@ const articles = {
     type: 'work',
     category: 'products',
     tag: 'PRODUCT // AI NEWS BRIEFING ENGINE',
-    meta: 'REACT + VERCEL SERVERLESS • LIVE PRODUCTION',
+    meta: '',
     title: 'ReadAiNews — Hourly AI & Tech News Without the Noise',
     tags: ['ai-products', 'storytelling'],
     body: `
@@ -59,11 +58,11 @@ const articles = {
         ReadAiNews filters out clickbait and hype by pulling live AI and tech stories from 15 trusted newsrooms—including Reuters, Bloomberg, Financial Times, TechCrunch, MIT Tech Review, WIRED, Nature, and Science—and turning them into clean hourly batches of 5 concise summaries.
       </p>
 
-      <h4>Key Metrics &amp; Highlights</h4>
+      <h4>Key Features</h4>
       <ul>
-        <li><strong>Live Source Reliability:</strong> Serverless pipeline fetches from <strong>15 premier newsrooms</strong> with <strong>100% source health (15/15)</strong>.</li>
-        <li><strong>Speed &amp; Freshness:</strong> Delivers <strong>40+ fresh daily stories</strong> (&lt;24h) in <strong>1.5s</strong> on Vercel, strictly trimmed to <strong>180–200 words</strong> per briefing.</li>
-        <li><strong>Editorial Guardrails:</strong> Verified canonical source links, unique image matching, 90 curated fallback articles, and an interactive 26-term AI glossary.</li>
+        <li><strong>Trusted Newsroom Feeds:</strong> Aggregates reporting strictly from 15 established publications instead of low-signal aggregators or social hype.</li>
+        <li><strong>Concise Hourly Briefings:</strong> Delivers 40+ fresh daily stories trimmed cleanly to 180–200 words so readers can catch up in minutes.</li>
+        <li><strong>Editorial Guardrails &amp; Glossary:</strong> Preserves canonical links back to original reporting, pairs matched visuals, and includes an interactive 26-term AI glossary.</li>
       </ul>
 
       <div class="drawer-links">
@@ -77,7 +76,7 @@ const articles = {
     type: 'work',
     category: 'products',
     tag: 'PRODUCT // 3D WEBGL WORD GAME',
-    meta: 'REACT 19 + THREE.JS + VERCEL • LIVE PRODUCTION',
+    meta: '',
     title: 'Wordverse — Wordle Reimagined Inside a 3D Universe',
     tags: ['ai-products', 'growth'],
     body: `
@@ -90,11 +89,11 @@ const articles = {
         Wordverse turns the classic 5-letter daily word game into a living 3D diorama in the browser using Three.js and React Three Fiber. Typing words triggers weather, cosmic rays, lightning arcs, sakura rain, aurora borealis, and synthesized audio directly inside the scene.
       </p>
 
-      <h4>Key Metrics &amp; Highlights</h4>
+      <h4>Key Features</h4>
       <ul>
-        <li><strong>Interactive 3D Engine:</strong> Built <strong>55 live 3D world reactions</strong> paired with a <strong>9,735-word dictionary</strong> and procedural Web Audio sound design.</li>
-        <li><strong>Retention Mechanics:</strong> Timezone-aware daily puzzle rollovers, infinite practice mode, streak tracking, and a 3D galaxy archive of solved worlds.</li>
-        <li><strong>Fast Web Delivery:</strong> Lightweight Three.js + React 19 production bundle loading in <strong>~669ms</strong> on Vercel across desktop and mobile.</li>
+        <li><strong>Reactive 3D Worlds:</strong> Features 55 real-time 3D scene reactions—spanning weather systems, aurora, sakura rain, lightning, and celestial events—paired with a 9,735-word dictionary.</li>
+        <li><strong>Daily &amp; Infinite Modes:</strong> Includes timezone-aware daily challenge rollovers, unlimited practice rounds, streak tracking, and a 3D galaxy archive of solved worlds.</li>
+        <li><strong>Procedural Web Audio:</strong> Synthesizes tactile sound design dynamically in the browser as tiles flip and atmospheres shift.</li>
       </ul>
 
       <div class="drawer-links">
@@ -108,7 +107,7 @@ const articles = {
     type: 'work',
     category: 'products',
     tag: 'PRODUCT // MINIMAL NOTE TAKER',
-    meta: 'NEXT.JS + TIPTAP + INDEXEDDB • OFFLINE PWA',
+    meta: '',
     title: 'Writely — Minimal, Local-First Workspace for Deep Writing',
     tags: ['ai-products', 'storytelling'],
     body: `
@@ -362,7 +361,10 @@ function openDrawer(key, options = {}) {
   }
 
   drawerTag.textContent = data.tag;
-  drawerMeta.textContent = data.meta;
+  if (drawerMeta) {
+    drawerMeta.textContent = data.meta || '';
+    drawerMeta.style.display = data.meta ? 'block' : 'none';
+  }
   drawerTitle.textContent = data.title;
   drawerBody.innerHTML = data.body;
   if (drawerContent) drawerContent.scrollTop = 0;
